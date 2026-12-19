@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-burgundy: #521526;
+  --brand-burgundy-deep: #3a0e1b;
+  --brand-charcoal: #171719;
+  --brand-charcoal-soft: #222226;
+  --brand-gold: #c6a36a;
+  --brand-gold-dark: #8c6a35;
+  --brand-ivory: #f6f1e8;
+  --brand-ivory-deep: #ebe2d3;
+  --brand-white: #ffffff;
+  --background: #f6f1e8;
+  --foreground: #171719;
 }
 
 @theme inline {
+  --color-burgundy: var(--brand-burgundy);
+  --color-burgundy-deep: var(--brand-burgundy-deep);
+  --color-charcoal: var(--brand-charcoal);
+  --color-charcoal-soft: var(--brand-charcoal-soft);
+  --color-gold: var(--brand-gold);
+  --color-gold-dark: var(--brand-gold-dark);
+  --color-ivory: var(--brand-ivory);
+  --color-ivory-deep: var(--brand-ivory-deep);
+  --color-pure: var(--brand-white);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--brand-charcoal);
+  }
+
+  body {
+    background-color: var(--brand-ivory);
+    color: var(--brand-charcoal);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--brand-burgundy);
+    color: var(--brand-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 163, 106, 0.45) 18%,
+    rgba(198, 163, 106, 0.45) 82%,
+    transparent 100%
+  );
+}
+
+@keyframes driveon-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: driveon-marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
 }

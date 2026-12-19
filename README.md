@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Drive ON — Acting Driver & Valet Parking Service (Coimbatore)
 
-## Getting Started
+Production website for **Drive ON** ("Your Car. Our Driver."), built with Next.js App Router, React, TypeScript, Tailwind CSS, Motion, Lucide React, and Resend.
 
-First, run the development server:
+## Pages
+
+- `/` — Home (Hero, 4 highlights, brand intro, safety preview, interactive 5-service discovery, Coimbatore coverage map & ticker, CTA)
+- `/about` — About Us (Split-screen narrative, core values, individuals vs. venues & organisers)
+- `/services` — Services (Distinct showcases for Acting Driver, Night Safe Drive, Outstation Driver, Valet Parking, Wedding & Event Parking + 14 Coimbatore locations)
+- `/why-choose-us` — Why Choose Us ("Safety Is Our Process" interactive 6-step workflow, valet custody rules, driver conduct rules)
+- `/careers` — Careers (Acting Driver, Valet Attendant, Parking Supervisor roles, document checklist, validated application form)
+- `/contact` — Reach Us (Verified contact directory, enquiry form, interactive Coimbatore coverage map, configurable Google Maps embed slot)
+
+## Local Development
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Pending Business Confirmations
 
-To learn more about Next.js, take a look at the following resources:
+Update `src/lib/site-config.ts` or Vercel environment variables once confirmed:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Official email address (`NEXT_PUBLIC_BUSINESS_EMAIL`, `CONTACT_RECEIVER_EMAIL`, `RESEND_API_KEY`, verified `RESEND_FROM_EMAIL`)
+2. Confirmed operating hours (`NEXT_PUBLIC_OPERATING_HOURS`)
+3. Exact office street address and Google Maps embed URL (`NEXT_PUBLIC_BUSINESS_ADDRESS`, `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL`)
+4. Owner-approved driver screening steps under Step 3 Check (`siteConfig.safety.additionalScreeningSteps`)
+5. Confirmation of WhatsApp Business activation on `86672 99454`
+6. Minimum experience confirmation (`2+ years` for Acting Driver, `1+ years` for Parking Supervisor)
