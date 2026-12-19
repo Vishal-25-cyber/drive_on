@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Building2, UserCheck } from "lucide-react";
-import { CORE_VALUES } from "@/lib/constants";
 import { buildPageMetadata } from "@/lib/seo";
-import { Reveal } from "@/components/shared/MotionPrimitives";
 import {
   CallButton,
   EmailOrEnquiryButton,
 } from "@/components/shared/ActionButtons";
+import {
+  AboutAudienceWings,
+  AboutValuesInteractive,
+} from "@/components/about/AboutInteractiveSections";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us | Acting Driver & Valet Parking Company Coimbatore",
@@ -27,183 +27,103 @@ export const metadata: Metadata = buildPageMetadata({
 export default function AboutPage() {
   return (
     <>
-      {/* Full-Viewport Split-Screen Editorial Hero */}
-      <section className="grid min-h-[calc(100svh-68px)] bg-charcoal text-ivory lg:grid-cols-12">
-        <div className="flex flex-col justify-between px-4 py-12 sm:px-8 lg:col-span-7 lg:px-12 lg:py-16">
-          <div>
-            <p className="inline-block border-l-2 border-gold pl-3.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
-              About Drive ON &bull; Coimbatore
-            </p>
-            <h1 className="mt-5 max-w-2xl font-display text-4xl font-medium leading-[1.08] tracking-tight text-ivory sm:text-5xl lg:text-6xl">
-              Personal calm behind your wheel.{" "}
-              <span className="italic text-gold">
-                Hospitality precision at your gate.
-              </span>
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg">
-              Drive ON is a Coimbatore-based driver and parking service. We
-              connect people who need a reliable driver for their own car with
-              venues that need professional valet staff.
-            </p>
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-ivory/15 pt-7">
-            <CallButton label="Call Us" variant="primary" size="lg" />
-            <EmailOrEnquiryButton
-              label="Mail Us"
-              fallbackLabel="Send Enquiry"
-              variant="outline-light"
-              size="lg"
-            />
-          </div>
+      {/* Warm Ivory & Obsidian Charcoal Architectural Hero */}
+      <section className="relative flex min-h-[calc(100dvh-64px)] items-center overflow-hidden bg-ivory text-charcoal">
+        {/* Obsidian Charcoal & Champagne Gold Architectural Backdrop on Right */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[36%] overflow-hidden bg-charcoal lg:block"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_45%,rgba(198,163,106,0.22),transparent_68%)]" />
+          <svg
+            className="h-full w-full opacity-20"
+            viewBox="0 0 400 800"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <line x1="80" y1="0" x2="80" y2="800" stroke="#C6A36A" strokeWidth="1" />
+            <line x1="200" y1="0" x2="200" y2="800" stroke="#C6A36A" strokeWidth="0.6" strokeDasharray="4 6" />
+            <line x1="320" y1="0" x2="320" y2="800" stroke="#C6A36A" strokeWidth="1" />
+            <circle cx="260" cy="400" r="240" stroke="#C6A36A" strokeWidth="0.8" />
+            <circle cx="260" cy="400" r="340" stroke="#C6A36A" strokeWidth="0.5" />
+          </svg>
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-[36%] hidden w-px bg-gold/65 lg:block"
+        />
 
-        <div className="relative min-h-[360px] overflow-hidden border-t border-gold/20 lg:col-span-5 lg:min-h-full lg:border-t-0 lg:border-l">
-          <Image
-            src="/images/driveon-about-cockpit.jpg"
-            alt="Drive ON professional chauffeur driving a client's sedan along a tree-lined Coimbatore boulevard at dusk"
-            fill
-            preload
-            sizes="(max-width: 1024px) 100vw, 42vw"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-charcoal/45 via-transparent to-charcoal/15"
-          />
-        </div>
-      </section>
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            {/* Left Editorial Narrative */}
+            <div className="lg:col-span-6">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-8 bg-gold-dark" />
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rotate-45 bg-gold-dark"
+                />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark sm:text-xs">
+                  About Drive ON &bull; Coimbatore
+                </span>
+              </div>
 
-      {/* What We Stand For */}
-      <section
-        aria-labelledby="values-heading"
-        className="flex items-center border-b border-charcoal/15 bg-ivory py-12 sm:py-16 lg:min-h-[calc(100svh-68px)]"
-      >
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          <div className="border-b border-charcoal/15 pb-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-burgundy">
-              What We Stand For
-            </p>
-            <h2
-              id="values-heading"
-              className="mt-2 font-display text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl"
-            >
-              Our Core Values
-            </h2>
-          </div>
+              <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-charcoal sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]">
+                Personal calm behind your wheel.{" "}
+                <span className="block italic text-gold-dark">
+                  Precision at your gate.
+                </span>
+              </h1>
 
-          <div className="mt-8 grid gap-px bg-charcoal/15 sm:grid-cols-2 lg:grid-cols-4">
-            {CORE_VALUES.map((value, idx) => (
-              <Reveal
-                key={value.title}
-                delay={idx * 0.04}
-                className="flex flex-col justify-between bg-pure p-6 sm:p-7"
-              >
-                <div>
-                  <span className="inline-block border-b border-gold pb-1 font-mono text-xs font-semibold text-burgundy">
-                    {value.number}
-                  </span>
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-charcoal">
-                    {value.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-charcoal/75">
-                    {value.detail}
-                  </p>
+              <p className="mt-6 max-w-lg border-l-2 border-gold/70 pl-5 text-base leading-[1.75] text-charcoal/80 sm:text-[17px]">
+                Drive ON is a Coimbatore-based driver and parking service. We
+                connect people who need a reliable driver for their own car
+                with venues that need professional valet staff.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <CallButton
+                  label="Call Us"
+                  variant="dark"
+                  size="lg"
+                  className="shadow-lg shadow-charcoal/15"
+                />
+                <EmailOrEnquiryButton
+                  label="Mail Us"
+                  fallbackLabel="Send Enquiry"
+                  variant="gold"
+                  size="lg"
+                  className="hover:border-charcoal hover:bg-charcoal hover:text-ivory"
+                />
+              </div>
+            </div>
+
+            {/* Right Balanced Pure-White Gallery Framed Cockpit Image */}
+            <div className="lg:col-span-6">
+              <div className="relative mx-auto max-w-xl lg:ml-auto lg:max-w-[620px]">
+                <div className="relative bg-pure p-2.5 shadow-2xl shadow-charcoal/25 ring-1 ring-gold/60 sm:p-3">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
+                    <Image
+                      src="/images/driveon-about-cockpit.jpg"
+                      alt="Drive ON professional chauffeur driving a client's sedan along a tree-lined Coimbatore boulevard at dusk"
+                      fill
+                      preload
+                      sizes="(max-width: 1024px) 100vw, 620px"
+                      className="object-cover object-[center_42%]"
+                    />
+                  </div>
                 </div>
-              </Reveal>
-            ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Individuals & Venues */}
-      <section aria-label="Customers we serve" className="bg-pure py-12 sm:py-16">
-        <div className="mx-auto w-full max-w-[1440px] space-y-12 px-4 sm:px-8 lg:px-12">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <Reveal direction="left" className="lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden border border-charcoal/15 bg-charcoal">
-                <Image
-                  src="/images/driveon-service-acting.jpg"
-                  alt="Drive ON acting driver ready beside a client car on a sunny Coimbatore road"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
+      {/* Interactive Four Principles Section */}
+      <AboutValuesInteractive />
 
-            <Reveal direction="right" className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 border border-burgundy/25 bg-ivory px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-burgundy">
-                <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                For Individuals
-              </span>
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl">
-                Acting Drivers for Your Own Car
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-charcoal/80">
-                Acting drivers for outings, office travel, airport trips,
-                outstation trips, senior citizens and night drives.
-              </p>
-
-              <div className="mt-6">
-                <Link
-                  href="/services#acting-driver"
-                  className="inline-flex items-center gap-2 rounded-sm bg-charcoal px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-burgundy"
-                >
-                  <span>Personal Driver Services</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="editorial-rule" />
-
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <Reveal
-              direction="left"
-              className="order-2 lg:order-1 lg:col-span-6"
-            >
-              <span className="inline-flex items-center gap-2 border border-gold/40 bg-charcoal px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
-                <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                For Venues &amp; Organisers
-              </span>
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl">
-                Valet &amp; Event Parking Teams
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-charcoal/80">
-                Valet parking, guest parking help, and wedding and event parking
-                management.
-              </p>
-
-              <div className="mt-6">
-                <Link
-                  href="/services#valet-parking"
-                  className="inline-flex items-center gap-2 rounded-sm bg-burgundy px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-burgundy-deep"
-                >
-                  <span>Explore Valet Operations</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </Reveal>
-
-            <Reveal
-              direction="right"
-              className="order-1 lg:order-2 lg:col-span-6"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden border border-charcoal/15 bg-charcoal">
-                <Image
-                  src="/images/driveon-service-valet.jpg"
-                  alt="Drive ON valet attendant holding a numbered key tag outside a boutique hotel entrance in Coimbatore"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {/* Contrasting Dual-Audience Wings */}
+      <AboutAudienceWings />
     </>
   );
 }

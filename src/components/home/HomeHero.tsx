@@ -7,7 +7,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 export function HomeHero() {
   return (
-    <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-ivory text-charcoal">
+    <section className="relative flex min-h-[calc(100dvh-64px)] items-center overflow-hidden bg-ivory text-charcoal">
       {/* Bespoke Obsidian-Charcoal & Champagne Gold Architectural Backdrop on Right */}
       <div
         aria-hidden="true"
