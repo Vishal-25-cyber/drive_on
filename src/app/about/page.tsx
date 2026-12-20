@@ -93,7 +93,6 @@ export default function AboutPage() {
                   fallbackLabel="Send Enquiry"
                   variant="gold"
                   size="lg"
-                  className="hover:border-charcoal hover:bg-charcoal hover:text-ivory"
                 />
               </div>
             </div>

@@ -47,7 +47,7 @@ export function HomeAreaDirectory() {
           </div>
 
           <Link
-            href="/services#area-of-service"
+            href="/contact#area-of-service"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-burgundy transition-colors hover:text-charcoal"
           >
             <span>Interactive Coverage Map</span>

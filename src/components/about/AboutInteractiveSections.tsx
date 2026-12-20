@@ -286,10 +286,10 @@ export function AboutAudienceWings() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="inline-flex items-center gap-1.5 border border-gold/35 bg-charcoal-soft px-3 py-1.5 text-xs font-medium text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-charcoal"
+                    className="group inline-flex items-center gap-1.5 border border-gold/35 bg-charcoal-soft px-3 py-1.5 text-xs font-medium text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-charcoal"
                   >
                     <CheckCircle2
-                      className="h-3 w-3 text-gold"
+                      className="h-3 w-3 text-gold transition-colors group-hover:text-charcoal"
                       aria-hidden="true"
                     />
                     <span>{item.label}</span>

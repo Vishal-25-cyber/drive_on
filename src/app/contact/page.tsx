@@ -195,7 +195,7 @@ export default function ContactPage() {
           </div>
 
           {/* Interactive Coimbatore Coverage Map & Confirmed Office Location Slot */}
-          <div className="mt-12 space-y-6">
+          <div id="area-of-service" className="mt-12 scroll-mt-24 space-y-6">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-burgundy">
                 Service Area &amp; Location Map

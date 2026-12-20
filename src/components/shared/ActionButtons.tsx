@@ -73,10 +73,10 @@ export function EmailOrEnquiryButton({
 }: EmailOrEnquiryButtonProps) {
   const styles = {
     "outline-dark":
-      "border border-charcoal/25 text-charcoal hover:border-burgundy hover:bg-burgundy hover:text-ivory",
+      "border border-charcoal/25 text-charcoal hover:border-burgundy hover:bg-burgundy hover:text-ivory active:bg-burgundy-deep active:text-ivory",
     "outline-light":
-      "border border-ivory/35 text-ivory hover:border-gold hover:bg-gold hover:text-charcoal",
-    gold: "bg-gold text-charcoal hover:bg-ivory hover:text-charcoal border border-gold",
+      "border border-ivory/35 text-ivory hover:border-gold hover:bg-gold hover:text-charcoal active:bg-gold active:text-charcoal",
+    gold: "border border-gold bg-gold text-charcoal",
     ivory:
       "bg-ivory text-charcoal hover:bg-pure border border-charcoal/15 shadow-sm",
   };
