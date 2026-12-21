@@ -1,11 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import Image from "next/image";
+import { ArrowDown, Phone } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
-import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import { ContactEnquiryForm } from "@/components/contact/ContactEnquiryForm";
 import { CoimbatoreCoverageMap } from "@/components/shared/CoimbatoreCoverageMap";
-import { CallButton, EmailOrEnquiryButton } from "@/components/shared/ActionButtons";
+import { CallButton } from "@/components/shared/ActionButtons";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Reach Us | Acting Driver Coimbatore Contact Number | Drive ON",
@@ -21,170 +22,222 @@ export const metadata: Metadata = buildPageMetadata({
   image: "/images/driveon-hero-chauffeur.jpg",
 });
 
+const BOOKING_FLOW_NOTES = [
+  {
+    code: "01",
+    title: "Select Service & Area",
+    detail: "Choose acting driver, night drop, outstation, or event valet.",
+  },
+  {
+    code: "02",
+    title: "Confirm Schedule & Charges",
+    detail: "Pickup, drop, timing, and clear charges agreed upfront.",
+  },
+  {
+    code: "03",
+    title: "Receive Driver Details",
+    detail: "Driver name and contact number shared ahead of pickup.",
+  },
+] as const;
+
 export default function ContactPage() {
   return (
     <>
-      {/* Reach Us Hero */}
-      <section className="border-b border-gold/25 bg-charcoal py-10 text-ivory sm:py-14">
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <p className="inline-block border-l-2 border-gold pl-3.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
-                Reach Us &bull; Coimbatore
-              </p>
-              <h1 className="mt-4 font-display text-5xl font-medium tracking-tight text-ivory sm:text-6xl">
-                Book an Acting Driver or Valet Team
+      {/* Home-Inspired Warm Ivory & Obsidian Charcoal Reach Us Hero */}
+      <section className="relative flex min-h-[calc(100dvh-64px)] items-center overflow-hidden bg-ivory text-charcoal">
+        {/* Obsidian Charcoal & Champagne Gold Architectural Backdrop on Right */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[36%] overflow-hidden bg-charcoal lg:block"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_45%,rgba(198,163,106,0.22),transparent_68%)]" />
+          <svg
+            className="h-full w-full opacity-20"
+            viewBox="0 0 400 800"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <line x1="80" y1="0" x2="80" y2="800" stroke="#C6A36A" strokeWidth="1" />
+            <line
+              x1="200"
+              y1="0"
+              x2="200"
+              y2="800"
+              stroke="#C6A36A"
+              strokeWidth="0.6"
+              strokeDasharray="4 6"
+            />
+            <line x1="320" y1="0" x2="320" y2="800" stroke="#C6A36A" strokeWidth="1" />
+            <circle cx="260" cy="400" r="240" stroke="#C6A36A" strokeWidth="0.8" />
+            <circle cx="260" cy="400" r="340" stroke="#C6A36A" strokeWidth="0.5" />
+          </svg>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-[36%] hidden w-px bg-gold/65 lg:block"
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            {/* Left Concierge Intro */}
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-8 bg-gold-dark" />
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rotate-45 bg-burgundy"
+                />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark sm:text-xs">
+                  Reach Us &bull; Coimbatore Dispatch
+                </span>
+              </div>
+
+              <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-charcoal sm:text-5xl lg:text-[3.75rem] xl:text-[4.35rem]">
+                Call, Message, or{" "}
+                <span className="mt-1 block italic text-gold-dark">
+                  Book Dispatch.
+                </span>
               </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ivory/80 sm:text-lg">
+
+              <p className="mt-6 max-w-lg border-l-2 border-gold/70 pl-5 text-base leading-[1.75] text-charcoal/80 sm:text-[17px]">
                 Call or email Drive ON to book an acting driver, night safe
                 drive or valet parking in Coimbatore.
               </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-5">
+                <CallButton
+                  label="Call 86672 99454"
+                  variant="primary"
+                  size="lg"
+                  className="shadow-lg shadow-charcoal/15"
+                />
+                <a
+                  href="#enquiry-form"
+                  className="group inline-flex items-center gap-2 border-b border-charcoal/40 pb-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal transition-colors hover:border-gold-dark hover:text-gold-dark sm:text-[13px]"
+                >
+                  <span>Book Online Form</span>
+                  <ArrowDown
+                    className="h-4 w-4 text-gold-dark transition-transform duration-150 group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-              <CallButton label="Call Us" variant="primary" size="lg" />
-              <EmailOrEnquiryButton
-                label="Mail Us"
-                fallbackHref="#enquiry-form"
-                fallbackLabel="Send Enquiry"
-                variant="outline-light"
-                size="lg"
-              />
+            {/* Right Clean Unobstructed Gallery Frame */}
+            <div className="lg:col-span-7">
+              <div className="relative mx-auto max-w-2xl bg-pure p-2.5 shadow-2xl shadow-charcoal/25 ring-1 ring-gold/60 sm:p-3.5 lg:ml-auto lg:max-w-[680px]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
+                  <Image
+                    src="/images/driveon-hero-chauffeur.jpg"
+                    alt="Uniformed Drive ON chauffeur ready beside a luxury sedan in Coimbatore"
+                    fill
+                    preload
+                    sizes="(max-width: 1024px) 100vw, 680px"
+                    className="object-cover object-center"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Contact Directory + Enquiry Form */}
-      <section className="bg-ivory py-12 sm:py-16">
+      {/* Single-Viewport Dark Theme Quick-Tap Booking Studio */}
+      <section
+        id="enquiry-form"
+        className="flex min-h-[calc(100dvh-68px)] scroll-mt-[68px] items-center border-t border-gold/30 bg-charcoal py-8 text-ivory lg:py-10"
+      >
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-            {/* Left Verified Contact Card */}
-            <aside className="space-y-6 lg:col-span-5">
-              <div className="border border-gold/30 bg-charcoal p-7 text-ivory sm:p-9">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
-                  Official Contact Details
-                </p>
-                <h2 className="mt-2 font-display text-3xl font-medium text-ivory">
-                  Drive ON Dispatch
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+            {/* Left Dark Concierge Rail */}
+            <aside className="flex flex-col justify-between lg:col-span-5">
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <span aria-hidden="true" className="h-px w-6 bg-gold" />
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
+                    Booking &amp; Valet Enquiry
+                  </span>
+                </div>
+                <h2 className="mt-2 font-display text-3xl font-medium tracking-tight text-ivory sm:text-4xl lg:text-[2.65rem]">
+                  Request a Driver or Valet Team
                 </h2>
+                <p className="mt-2 text-sm leading-relaxed text-ivory/75">
+                  Pick your service, select an area, and submit in under a
+                  minute.
+                </p>
 
-                <ul className="mt-8 divide-y divide-ivory/10 border-t border-ivory/10">
-                  <li className="flex items-start gap-4 py-5">
-                    <Phone
-                      className="mt-1 h-5 w-5 shrink-0 text-gold"
-                      aria-hidden="true"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/55">
-                        Phone
-                      </p>
-                      <a
-                        href={siteConfig.contact.phoneHref}
-                        className="mt-1 block font-mono text-2xl font-medium text-ivory hover:text-gold"
-                      >
-                        {siteConfig.contact.phoneDisplay}
-                      </a>
-                      <div className="mt-3 flex flex-wrap gap-2.5">
-                        <a
-                          href={siteConfig.contact.phoneHref}
-                          className="inline-flex items-center gap-1.5 rounded-sm bg-burgundy px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ivory hover:bg-burgundy-deep"
-                        >
-                          <Phone className="h-3 w-3" aria-hidden="true" />
-                          <span>Call Us</span>
-                        </a>
-                        <a
-                          href={buildWhatsAppUrl(
-                            "Hello Drive ON, I would like to book a driver or valet service in Coimbatore."
-                          )}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-sm border border-gold/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold hover:bg-gold hover:text-charcoal"
-                        >
-                          <MessageCircle className="h-3 w-3" aria-hidden="true" />
-                          <span>WhatsApp</span>
-                        </a>
+                {/* Ultra-Compact Hairline 3-Step Flow */}
+                <div className="mt-5 divide-y divide-ivory/10 border-y border-ivory/15">
+                  {BOOKING_FLOW_NOTES.map((step) => (
+                    <div
+                      key={step.code}
+                      className="flex items-baseline gap-3.5 py-3"
+                    >
+                      <span className="font-mono text-xs font-semibold text-gold">
+                        {step.code}
+                      </span>
+                      <div>
+                        <p className="font-display text-xl font-medium text-ivory">
+                          {step.title}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-snug text-ivory/65">
+                          {step.detail}
+                        </p>
                       </div>
                     </div>
-                  </li>
+                  ))}
+                </div>
+              </div>
 
-                  <li className="flex items-start gap-4 py-5">
-                    <Mail
-                      className="mt-1 h-5 w-5 shrink-0 text-gold"
-                      aria-hidden="true"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/55">
-                        Email
-                      </p>
-                      {siteConfig.contact.emailHref ? (
-                        <>
-                          <a
-                            href={siteConfig.contact.emailHref}
-                            className="mt-1 block break-all text-base text-ivory hover:text-gold"
-                          >
-                            {siteConfig.contact.email}
-                          </a>
-                          <a
-                            href={siteConfig.contact.emailHref}
-                            className="mt-3 inline-flex items-center gap-1.5 rounded-sm border border-ivory/30 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ivory hover:border-gold hover:text-gold"
-                          >
-                            <span>Mail Us</span>
-                          </a>
-                        </>
-                      ) : (
-                        <p className="mt-1 text-sm text-ivory/75">
-                          To be confirmed &mdash; use the enquiry form or call{" "}
-                          {siteConfig.contact.phoneDisplay}.
-                        </p>
-                      )}
-                    </div>
-                  </li>
-
-                  <li className="flex items-start gap-4 py-5">
-                    <Clock
-                      className="mt-1 h-5 w-5 shrink-0 text-gold"
-                      aria-hidden="true"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/55">
-                        Hours
-                      </p>
-                      <p className="mt-1 text-sm text-ivory/80">
-                        {siteConfig.contact.operatingHours ??
-                          "To be confirmed — call 86672 99454"}
-                      </p>
-                    </div>
-                  </li>
-
-                  <li className="flex items-start gap-4 pt-5">
-                    <MapPin
-                      className="mt-1 h-5 w-5 shrink-0 text-gold"
-                      aria-hidden="true"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/55">
-                        Service Area
-                      </p>
-                      <p className="mt-1 text-sm text-ivory/85">
-                        {siteConfig.contact.serviceAreaSummary}
-                      </p>
-                      {siteConfig.contact.officeAddress ? (
-                        <p className="mt-1.5 text-xs text-ivory/70">
-                          {siteConfig.contact.officeAddress}
-                        </p>
-                      ) : null}
-                    </div>
-                  </li>
-                </ul>
+              <div className="mt-5 space-y-2 border border-gold/35 bg-charcoal-soft p-4">
+                <div className="flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                  <p className="text-xs text-ivory/90">
+                    Call{" "}
+                    <a
+                      href={siteConfig.contact.phoneHref}
+                      className="font-mono font-semibold text-gold underline underline-offset-4"
+                    >
+                      {siteConfig.contact.phoneDisplay}
+                    </a>{" "}
+                    for Coimbatore dispatch.
+                  </p>
+                </div>
+                <div className="grid gap-1 border-t border-ivory/10 pt-2 text-[11px] text-ivory/70 sm:grid-cols-2">
+                  <p>
+                    <span className="font-semibold text-ivory/90">Email:</span>{" "}
+                    {siteConfig.contact.emailHref ? (
+                      <a
+                        href={siteConfig.contact.emailHref}
+                        className="underline decoration-gold/60 underline-offset-2 hover:text-gold"
+                      >
+                        {siteConfig.contact.email}
+                      </a>
+                    ) : (
+                      "Pending — use form"
+                    )}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-ivory/90">Hours:</span>{" "}
+                    {siteConfig.contact.operatingHours ?? "To be confirmed"}
+                  </p>
+                  <p className="sm:col-span-2">
+                    <span className="font-semibold text-ivory/90">Area:</span>{" "}
+                    {siteConfig.contact.serviceAreaSummary}
+                    {siteConfig.contact.officeAddress
+                      ? ` (${siteConfig.contact.officeAddress})`
+                      : ""}
+                  </p>
+                </div>
               </div>
             </aside>
 
-            {/* Right Interactive Enquiry Form */}
-            <div className="lg:col-span-7">
+            {/* Right Dark Interactive Booking Form */}
+            <div className="flex flex-col lg:col-span-7">
               <Suspense
                 fallback={
-                  <div className="border border-charcoal/15 bg-pure p-8 text-sm text-charcoal/65">
+                  <div className="h-full border border-gold/30 bg-charcoal-soft p-6 text-sm text-ivory/70">
                     Loading booking enquiry form...
                   </div>
                 }
@@ -193,33 +246,31 @@ export default function ContactPage() {
               </Suspense>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Interactive Coimbatore Coverage Map & Confirmed Office Location Slot */}
-          <div id="area-of-service" className="mt-12 scroll-mt-24 space-y-6">
+      {/* Single-Viewport Real Coimbatore Google Maps & Marked Locations */}
+      <section
+        id="area-of-service"
+        className="flex min-h-[calc(100dvh-68px)] scroll-mt-[68px] items-center border-t border-charcoal/10 bg-ivory py-8 sm:py-10"
+      >
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
+          <div className="mb-5 flex flex-col justify-between gap-2 border-b border-charcoal/15 pb-4 md:flex-row md:items-end">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-burgundy">
                 Service Area &amp; Location Map
               </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-charcoal sm:text-4xl">
+              <h2 className="mt-1 font-display text-3xl font-semibold text-charcoal sm:text-4xl">
                 Coimbatore City &amp; Nearby Areas
               </h2>
             </div>
-
-            {siteConfig.contact.googleMapsEmbedUrl ? (
-              <div className="overflow-hidden border border-charcoal/15 bg-pure shadow-sm">
-                <iframe
-                  src={siteConfig.contact.googleMapsEmbedUrl}
-                  title="Drive ON Coimbatore Confirmed Business Location"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-[380px] w-full border-0"
-                  allowFullScreen
-                />
-              </div>
-            ) : null}
-
-            <CoimbatoreCoverageMap variant="contact" />
+            <p className="max-w-md text-xs leading-relaxed text-charcoal/75 sm:text-sm">
+              Select any Coimbatore area below to drop its live pin on Google
+              Maps and pre-fill your pickup location.
+            </p>
           </div>
+
+          <CoimbatoreCoverageMap variant="contact" />
         </div>
       </section>
     </>

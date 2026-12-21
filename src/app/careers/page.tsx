@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Award, CheckSquare, FileCheck2 } from "lucide-react";
-import { CAREER_DOCUMENTS, CAREER_EXPECTATIONS } from "@/lib/constants";
+import { ArrowDownRight } from "lucide-react";
+import { CAREER_ROLES } from "@/lib/constants";
 import { buildPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
 import { CareersInteractiveSection } from "@/components/careers/CareersInteractiveSection";
-import { Reveal } from "@/components/shared/MotionPrimitives";
 import { CallButton, EmailOrEnquiryButton } from "@/components/shared/ActionButtons";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -24,122 +24,138 @@ export const metadata: Metadata = buildPageMetadata({
 export default function CareersPage() {
   return (
     <>
-      {/* Recruitment Hero */}
-      <section className="border-b border-gold/25 bg-charcoal text-ivory">
-        <div className="mx-auto grid w-full max-w-[1440px] gap-8 px-4 py-10 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12 lg:py-14">
-          <div className="lg:col-span-6">
-            <p className="inline-block border-l-2 border-gold pl-3.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
-              Drive ON Recruitment &bull; Coimbatore
-            </p>
-            <h1 className="mt-4 font-display text-4xl font-medium leading-[1.08] tracking-tight text-ivory sm:text-5xl">
-              Careers at Drive ON
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-ivory/80">
-              Apply for Acting Driver, Valet Attendant, and Parking Supervisor
-              roles in Coimbatore. Call 86672 99454 or submit your details
-              below.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <CallButton label="Call to Apply" variant="primary" size="lg" />
-              <EmailOrEnquiryButton
-                label="Email to Apply"
-                fallbackHref="#career-application-form"
-                fallbackLabel="Apply Online"
-                variant="outline-light"
-                size="lg"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] overflow-hidden border border-gold/35 bg-charcoal-soft shadow-2xl">
-              <Image
-                src="/images/driveon-careers-team.jpg"
-                alt="Drive ON uniformed drivers and valet supervisors standing beside sedans in Coimbatore"
-                fill
-                preload
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+      {/* Home-Inspired Warm Ivory & Obsidian Charcoal Recruitment Hero */}
+      <section className="relative flex min-h-[calc(100dvh-64px)] items-center overflow-hidden bg-ivory text-charcoal">
+        {/* Obsidian Charcoal & Champagne Gold Architectural Backdrop on Right */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[36%] overflow-hidden bg-charcoal lg:block"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_45%,rgba(198,163,106,0.22),transparent_68%)]" />
+          <svg
+            className="h-full w-full opacity-20"
+            viewBox="0 0 400 800"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <line x1="80" y1="0" x2="80" y2="800" stroke="#C6A36A" strokeWidth="1" />
+            <line
+              x1="200"
+              y1="0"
+              x2="200"
+              y2="800"
+              stroke="#C6A36A"
+              strokeWidth="0.6"
+              strokeDasharray="4 6"
+            />
+            <line x1="320" y1="0" x2="320" y2="800" stroke="#C6A36A" strokeWidth="1" />
+            <circle cx="260" cy="400" r="240" stroke="#C6A36A" strokeWidth="0.8" />
+            <circle cx="260" cy="400" r="340" stroke="#C6A36A" strokeWidth="0.5" />
+          </svg>
         </div>
-      </section>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-[36%] hidden w-px bg-gold/65 lg:block"
+        />
 
-      {/* Main Careers Content */}
-      <section className="bg-ivory py-12 sm:py-16">
-        <div className="mx-auto w-full max-w-[1440px] space-y-14 px-4 sm:px-8 lg:px-12">
-          {/* Standards & Document Checklist */}
-          <div className="grid gap-8 lg:grid-cols-12">
-            <Reveal
-              direction="left"
-              className="border border-gold/30 bg-burgundy p-8 text-ivory sm:p-10 lg:col-span-6"
-            >
-              <div className="flex items-center gap-2.5 text-gold">
-                <Award className="h-5 w-5" aria-hidden="true" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em]">
-                  What We Expect
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            {/* Left Recruitment Narrative */}
+            <div className="lg:col-span-5">
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-8 bg-gold-dark" />
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rotate-45 bg-burgundy"
+                />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark sm:text-xs">
+                  Drive ON Recruitment &bull; Coimbatore
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-3xl font-semibold text-ivory sm:text-4xl">
-                Professional Standards
-              </h2>
-              <p className="mt-2 text-sm text-ivory/80">
-                Every team member represents Drive ON at private residences and
-                Coimbatore&apos;s hospitality venues.
+
+              <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-charcoal sm:text-5xl lg:text-[3.75rem] xl:text-[4.35rem]">
+                Drive With{" "}
+                <span className="mt-1 block italic text-gold-dark">
+                  Pride &amp; Trust.
+                </span>
+              </h1>
+
+              <p className="mt-6 max-w-lg border-l-2 border-gold/70 pl-5 text-base leading-[1.75] text-charcoal/80 sm:text-[17px]">
+                Hiring Acting Drivers, Valet Attendants, and Parking Supervisors
+                across Coimbatore. Call{" "}
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="font-mono font-semibold text-charcoal underline decoration-gold underline-offset-4 hover:text-burgundy"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>{" "}
+                or apply directly online.
               </p>
-              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-                {CAREER_EXPECTATIONS.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-2.5 border border-ivory/15 bg-charcoal/35 px-4 py-3 text-sm font-medium text-ivory"
-                  >
-                    <CheckSquare
-                      className="h-4 w-4 shrink-0 text-gold"
-                      aria-hidden="true"
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <CallButton
+                  label="Call to Apply"
+                  variant="dark"
+                  size="lg"
+                  className="shadow-lg shadow-charcoal/15"
+                />
+                <EmailOrEnquiryButton
+                  label="Email to Apply"
+                  fallbackHref="#career-application-form"
+                  fallbackLabel="Apply Online"
+                  variant="gold"
+                  size="lg"
+                />
+              </div>
+            </div>
+
+            {/* Right Framed Team Portrait + Quick Role Index Bar */}
+            <div className="lg:col-span-7">
+              <div className="relative mx-auto max-w-2xl lg:ml-auto lg:max-w-[700px]">
+                <div className="relative bg-pure p-2.5 shadow-2xl shadow-charcoal/25 ring-1 ring-gold/60 sm:p-3">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-charcoal">
+                    <Image
+                      src="/images/driveon-careers-team.jpg"
+                      alt="Drive ON uniformed acting drivers and valet supervisors standing beside sedans in Coimbatore"
+                      fill
+                      preload
+                      sizes="(max-width: 1024px) 100vw, 700px"
+                      className="object-cover object-[center_22%]"
                     />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+                  </div>
 
-            <Reveal
-              direction="right"
-              className="border border-charcoal/15 bg-pure p-8 sm:p-10 lg:col-span-6"
-            >
-              <div className="flex items-center gap-2.5 text-burgundy">
-                <FileCheck2 className="h-5 w-5" aria-hidden="true" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em]">
-                  Keep Ready
-                </span>
+                  {/* Integrated 3-Role Preview Bar */}
+                  <div className="grid divide-y divide-charcoal/10 border-t border-charcoal/10 bg-pure pt-3 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                    {CAREER_ROLES.map((role, index) => (
+                      <a
+                        key={role.id}
+                        href="#open-positions"
+                        className="group flex items-center justify-between px-3 py-2.5 transition-colors hover:bg-ivory"
+                      >
+                        <div>
+                          <span className="font-mono text-[10px] font-semibold text-gold-dark">
+                            0{index + 1}
+                          </span>
+                          <p className="font-display text-lg font-semibold text-charcoal">
+                            {role.title}
+                          </p>
+                        </div>
+                        <ArrowDownRight
+                          className="h-4 w-4 text-gold-dark transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-charcoal"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <h2 className="mt-3 font-display text-3xl font-semibold text-charcoal sm:text-4xl">
-                Documents Required
-              </h2>
-              <p className="mt-2 text-sm text-charcoal/75">
-                Keep originals and clear copies ready during verification and
-                onboarding.
-              </p>
-              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-                {CAREER_DOCUMENTS.map((doc, idx) => (
-                  <li
-                    key={doc}
-                    className="flex items-center justify-between border border-charcoal/15 bg-ivory px-4 py-3.5 text-sm font-medium text-charcoal"
-                  >
-                    <span>{doc}</span>
-                    <span className="font-mono text-xs text-burgundy">
-                      0{idx + 1}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+            </div>
           </div>
-
-          <CareersInteractiveSection />
         </div>
       </section>
+
+      {/* Open Positions + Interactive Readiness + Split Application Studio */}
+      <CareersInteractiveSection />
     </>
   );
 }

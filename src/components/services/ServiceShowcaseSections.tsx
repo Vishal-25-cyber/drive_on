@@ -18,6 +18,7 @@ import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import type { ServiceItem } from "@/types";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/shared/MotionPrimitives";
+import { WhatsAppIcon } from "@/components/shared/ActionButtons";
 
 type CategoryFilter = "All" | ServiceItem["category"];
 
@@ -93,6 +94,7 @@ function ZigzagActions({
             : "text-burgundy hover:text-charcoal"
         )}
       >
+        <WhatsAppIcon className="h-3.5 w-3.5" />
         <span>WhatsApp</span>
         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
       </a>

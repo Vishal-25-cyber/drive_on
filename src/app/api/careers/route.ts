@@ -90,6 +90,7 @@ export async function POST(request: Request) {
   `;
 
   const result = await sendBusinessEmail({
+    channel: "careers",
     subject: `[Drive ON Careers] ${data.position} - ${data.fullName} (${data.area})`,
     text: textLines.join("\n"),
     html,

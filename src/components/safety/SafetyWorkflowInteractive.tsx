@@ -1,233 +1,280 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
-import { AlertCircle, CheckCircle2, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  ShieldCheck,
+} from "lucide-react";
 import { SAFETY_WORKFLOW_STEPS } from "@/lib/constants";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
+interface StepVisualMeta {
+  image: string;
+  imageAlt: string;
+  objectPosition: string;
+  stageTag: string;
+  focusLabel: string;
+}
+
+const STEP_VISUALS: Record<number, StepVisualMeta> = {
+  1: {
+    image: "/images/driveon-hero-chauffeur.jpg",
+    imageAlt:
+      "Uniformed Drive ON chauffeur waiting beside an open client sedan ready for scheduled pickup in Coimbatore",
+    objectPosition: "object-center",
+    stageTag: "Booking Confirmed",
+    focusLabel: "Pickup, drop, schedule & clear charges agreed upfront.",
+  },
+  2: {
+    image: "/images/driveon-service-acting.jpg",
+    imageAlt:
+      "Drive ON acting driver standing beside a client car with confirmed dispatch details",
+    objectPosition: "object-[center_24%]",
+    stageTag: "Driver Shared Ahead",
+    focusLabel: "Driver name and mobile number sent before arrival.",
+  },
+  3: {
+    image: "/images/driveon-careers-team.jpg",
+    imageAlt:
+      "Drive ON uniformed acting drivers and valet supervisors standing beside sedans in Coimbatore",
+    objectPosition: "object-[center_22%]",
+    stageTag: "Licence & Readiness",
+    focusLabel: "Valid LMV driving licence and fit-for-duty verification.",
+  },
+  4: {
+    image: "/images/driveon-safety-inspection.jpg",
+    imageAlt:
+      "Drive ON chauffeur holding key fob while checking vehicle condition beside a client sedan",
+    objectPosition: "object-center",
+    stageTag: "Pre-Trip Walk-Around",
+    focusLabel: "Exterior condition and fuel check together before ignition.",
+  },
+  5: {
+    image: "/images/driveon-about-cockpit.jpg",
+    imageAlt:
+      "Drive ON acting driver steering smoothly along a tree-lined Coimbatore avenue",
+    objectPosition: "object-[center_40%]",
+    stageTag: "Disciplined Driving",
+    focusLabel: "Traffic rules, seat belts, zero phone distraction, your route.",
+  },
+  6: {
+    image: "/images/driveon-service-night.jpg",
+    imageAlt:
+      "Drive ON night driver guiding a personal vehicle safely to the client's doorstep at night",
+    objectPosition: "object-[center_32%]",
+    stageTag: "Safe Doorstep Drop",
+    focusLabel: "Keys returned, belongings checked, safe doorstep finish.",
+  },
+};
+
 export function SafetyWorkflowInteractive() {
   const [activeStep, setActiveStep] = useState(1);
-  const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const stepNum = Number(entry.target.getAttribute("data-step"));
-            if (stepNum) setActiveStep(stepNum);
-          }
-        });
-      },
-      {
-        rootMargin: "-30% 0px -45% 0px",
-        threshold: 0.25,
-      }
-    );
-
-    stepRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const jumpToStep = (stepNumber: number) => {
-    setActiveStep(stepNumber);
-    const el = stepRefs.current[stepNumber - 1];
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+  const handleStepDelta = (delta: number) => {
+    const total = SAFETY_WORKFLOW_STEPS.length;
+    const next = ((activeStep - 1 + delta + total) % total) + 1;
+    setActiveStep(next);
   };
 
+  const currentStep =
+    SAFETY_WORKFLOW_STEPS.find((s) => s.stepNumber === activeStep) ??
+    SAFETY_WORKFLOW_STEPS[0];
+  const currentVisual = STEP_VISUALS[currentStep.stepNumber] ?? STEP_VISUALS[1];
+
   return (
-    <div className="space-y-12">
-      {/* Visual Flow Schematic Diagram ("diagram mari varanum") */}
-      <div className="border border-gold/30 bg-charcoal p-6 text-ivory shadow-xl sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ivory/10 pb-4">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
-              Visual Trip Workflow Diagram
-            </p>
-            <h2 className="mt-1 font-display text-2xl font-medium text-ivory sm:text-3xl">
-              From Booking to Safe Doorstep Drop
-            </h2>
+    <div className="space-y-8">
+      {/* Compact Header with Step Counter */}
+      <div className="flex flex-col justify-between gap-4 border-b border-ivory/15 pb-6 sm:flex-row sm:items-end">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-px w-7 bg-gold" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
+              Six-Step Trip Process
+            </span>
           </div>
-          <span className="font-mono text-xs text-gold">
-            Active: Step 0{activeStep} / 06
-          </span>
+          <h2
+            id="safety-workflow-heading"
+            className="mt-2 font-display text-4xl font-medium tracking-tight text-ivory sm:text-5xl"
+          >
+            From Booking to Safe Doorstep Drop
+          </h2>
         </div>
 
-        {/* Connected Flow Nodes */}
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-          {SAFETY_WORKFLOW_STEPS.map((step, index) => {
-            const isActive = step.stepNumber === activeStep;
-            const isCompleted = step.stepNumber < activeStep;
-            return (
-              <button
-                key={step.code}
-                type="button"
-                onClick={() => jumpToStep(step.stepNumber)}
-                className={cn(
-                  "group relative flex flex-col justify-between rounded-sm border p-4 text-left transition-all",
-                  isActive
-                    ? "border-gold bg-burgundy text-ivory shadow-lg"
-                    : isCompleted
-                      ? "border-gold/40 bg-charcoal-soft text-ivory"
-                      : "border-ivory/15 bg-charcoal-soft/60 text-ivory/75 hover:border-gold/45 hover:text-ivory"
-                )}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={cn(
-                      "flex h-7 w-7 items-center justify-center rounded-sm font-mono text-xs font-semibold",
-                      isActive
-                        ? "bg-gold text-charcoal"
-                        : "border border-gold/40 text-gold"
-                    )}
-                  >
-                    0{step.stepNumber}
-                  </span>
-                  {index < SAFETY_WORKFLOW_STEPS.length - 1 ? (
-                    <ChevronRight
-                      className="hidden h-4 w-4 text-gold/55 lg:block"
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                </div>
-
-                <div className="mt-4">
-                  <p className="font-display text-xl font-semibold">
-                    {step.title}
-                  </p>
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-ivory/70">
-                    {step.description}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+        <span className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+          Step 0{activeStep} / 06
+        </span>
       </div>
 
-      {/* Scroll-Highlighted Vertical Timeline */}
-      <div className="relative pl-4 sm:pl-8">
-        {/* Vertical Spine */}
-        <div
-          aria-hidden="true"
-          className="absolute top-2 bottom-2 left-4 w-px bg-charcoal/15 sm:left-8"
-        />
+      {/* Balanced One-Viewport Architectural Split */}
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+        {/* Left: Compact 2x3 Interactive Step Matrix + Transparent Screening Slot */}
+        <div className="space-y-4 lg:col-span-6">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {SAFETY_WORKFLOW_STEPS.map((step) => {
+              const isActive = step.stepNumber === activeStep;
 
-        <div className="space-y-6">
-          {SAFETY_WORKFLOW_STEPS.map((step, index) => {
-            const isActive = step.stepNumber === activeStep;
-
-            return (
-              <motion.div
-                key={step.code}
-                ref={(el) => {
-                  stepRefs.current[index] = el;
-                }}
-                data-step={step.stepNumber}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => setActiveStep(step.stepNumber)}
-                className={cn(
-                  "relative ml-6 cursor-pointer border p-6 transition-all duration-300 sm:ml-8 sm:p-8",
-                  isActive
-                    ? "border-burgundy bg-pure shadow-lg shadow-charcoal/5"
-                    : "border-charcoal/15 bg-ivory/70 hover:border-charcoal/35 hover:bg-pure"
-                )}
-              >
-                {/* Node Indicator on Timeline Spine */}
-                <span
-                  aria-hidden="true"
+              return (
+                <button
+                  key={step.code}
+                  type="button"
+                  onClick={() => setActiveStep(step.stepNumber)}
                   className={cn(
-                    "absolute top-8 -left-[35px] flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors sm:-left-[43px]",
+                    "group relative flex flex-col justify-between border p-4 text-left transition-colors sm:p-5",
                     isActive
-                      ? "border-gold bg-burgundy ring-4 ring-gold/25"
-                      : "border-charcoal/30 bg-ivory"
+                      ? "border-gold bg-charcoal-soft shadow-lg shadow-black/25"
+                      : "border-ivory/15 bg-charcoal-soft/35 hover:border-gold/45 hover:bg-charcoal-soft/60"
                   )}
-                />
+                >
+                  {isActive ? (
+                    <motion.span
+                      layoutId="safety-step-bar"
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-1 bg-gold"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                    />
+                  ) : null}
 
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                  <div>
-                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-burgundy">
-                      {step.code} &ndash; {step.title}
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={cn(
+                        "inline-flex h-6 w-6 items-center justify-center font-mono text-[11px] font-semibold",
+                        isActive
+                          ? "bg-gold text-charcoal"
+                          : "border border-gold/40 text-gold"
+                      )}
+                    >
+                      0{step.stepNumber}
                     </span>
-                    <h3 className="mt-2 font-display text-3xl font-semibold text-charcoal">
+                    <span
+                      className={cn(
+                        "font-mono text-[10px] uppercase tracking-[0.14em]",
+                        isActive ? "text-gold" : "text-ivory/40"
+                      )}
+                    >
+                      {step.code}
+                    </span>
+                  </div>
+
+                  <div className="mt-3">
+                    <h3 className="font-display text-2xl font-semibold text-ivory">
                       {step.title}
                     </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ivory/75">
+                      {step.description}
+                    </p>
                   </div>
+                </button>
+              );
+            })}
+          </div>
 
-                  <span
-                    className={cn(
-                      "self-start rounded-sm border px-3 py-1 font-mono text-xs",
-                      isActive
-                        ? "border-burgundy bg-burgundy text-ivory"
-                        : "border-charcoal/15 bg-pure text-charcoal/60"
-                    )}
-                  >
-                    Step {step.stepNumber} of 6
-                  </span>
+          {/* Transparent Step 3 Additional Screening Slot */}
+          <div className="flex items-start gap-2.5 border border-dashed border-gold/45 bg-charcoal-soft/60 px-4 py-3 text-xs leading-relaxed text-ivory/75">
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+              aria-hidden="true"
+            />
+            <p>
+              <span className="font-semibold uppercase tracking-[0.12em] text-gold">
+                Additional Screening Steps:{" "}
+              </span>
+              {siteConfig.safety.additionalScreeningSteps
+                ? siteConfig.safety.additionalScreeningSteps.join(" • ")
+                : "Owner-confirmed verification steps will appear here once finalized."}
+            </p>
+          </div>
+        </div>
+
+        {/* Right: Pure-White Framed Visual Stage */}
+        <div className="lg:col-span-6">
+          <div className="bg-pure p-2.5 text-charcoal shadow-2xl shadow-black/40 ring-1 ring-gold/60 sm:p-3">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentStep.stepNumber}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-charcoal">
+                  <Image
+                    src={currentVisual.image}
+                    alt={currentVisual.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    className={cn("object-cover", currentVisual.objectPosition)}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-charcoal/55 to-transparent"
+                  />
+                  <div className="absolute top-3 left-3 inline-flex items-center gap-2 bg-charcoal/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                    <span className="font-mono">0{currentStep.stepNumber}</span>
+                    <span>&bull;</span>
+                    <span>{currentVisual.stageTag}</span>
+                  </div>
                 </div>
 
-                <p className="mt-4 text-base leading-relaxed text-charcoal/85 sm:text-lg">
-                  {step.description}
-                </p>
+                <div className="px-3 pt-4 pb-2 sm:px-4">
+                  <div className="flex items-start justify-between gap-4 border-b border-charcoal/10 pb-3.5">
+                    <div>
+                      <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-burgundy">
+                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>
+                          {currentStep.code} &bull; {currentStep.title}
+                        </span>
+                      </p>
+                      <p className="mt-1 font-display text-2xl font-semibold text-charcoal">
+                        {currentVisual.focusLabel}
+                      </p>
+                    </div>
 
-                <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                  {step.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex items-start gap-2.5 text-sm text-charcoal/75"
-                    >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-burgundy"
-                        aria-hidden="true"
-                      />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Screening Steps Placeholder for Step 3 */}
-                {step.hasPendingConfigSlot ? (
-                  <div className="mt-6 border border-dashed border-gold-dark/60 bg-ivory p-4">
-                    <div className="flex items-start gap-3">
-                      <AlertCircle
-                        className="mt-0.5 h-4 w-4 shrink-0 text-burgundy"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-burgundy">
-                          Additional Driver Screening Steps
-                        </p>
-                        {siteConfig.safety.additionalScreeningSteps ? (
-                          <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-charcoal/80">
-                            {siteConfig.safety.additionalScreeningSteps.map(
-                              (item) => (
-                                <li key={item}>{item}</li>
-                              )
-                            )}
-                          </ul>
-                        ) : (
-                          <p className="mt-1 text-xs leading-relaxed text-charcoal/75 sm:text-sm">
-                            Additional screening steps will be listed here once
-                            confirmed by Drive ON.
-                          </p>
-                        )}
-                      </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleStepDelta(-1)}
+                        aria-label="Previous step"
+                        className="inline-flex h-8 w-8 items-center justify-center border border-charcoal/20 text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-gold"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                      <span className="px-1.5 font-mono text-xs text-charcoal/70">
+                        0{currentStep.stepNumber}/06
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleStepDelta(1)}
+                        aria-label="Next step"
+                        className="inline-flex h-8 w-8 items-center justify-center border border-charcoal/20 text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-gold"
+                      >
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
-                ) : null}
+
+                  {/* Continuous Progress Bar */}
+                  <div className="mt-3.5 h-1 w-full overflow-hidden bg-ivory-deep">
+                    <motion.div
+                      className="h-full bg-gold-dark"
+                      animate={{
+                        width: `${(currentStep.stepNumber / SAFETY_WORKFLOW_STEPS.length) * 100}%`,
+                      }}
+                      transition={{ duration: 0.25 }}
+                    />
+                  </div>
+                </div>
               </motion.div>
-            );
-          })}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </div>

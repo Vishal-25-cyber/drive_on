@@ -17,3 +17,23 @@ export function normalizeIndianPhone(value: string): string {
   }
   return digits;
 }
+
+/**
+ * Focuses the first invalid form input matched in order from `fieldIdMap`.
+ */
+export function focusFirstErrorField(
+  errors: Record<string, string>,
+  fieldIdMap: Record<string, string>
+): void {
+  if (typeof document === "undefined") return;
+  for (const [field, elementId] of Object.entries(fieldIdMap)) {
+    if (errors[field]) {
+      const target = document.getElementById(elementId);
+      if (target) {
+        target.focus();
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      break;
+    }
+  }
+}

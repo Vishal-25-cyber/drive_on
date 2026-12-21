@@ -92,6 +92,7 @@ export async function POST(request: Request) {
   `;
 
   const result = await sendBusinessEmail({
+    channel: "contact",
     subject: `[Drive ON Enquiry] ${data.serviceType} - ${data.pickupArea} (${data.fullName})`,
     replyTo: data.email,
     text: textLines.join("\n"),

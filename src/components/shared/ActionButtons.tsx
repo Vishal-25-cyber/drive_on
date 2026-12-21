@@ -1,7 +1,32 @@
 import Link from "next/link";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+
+/**
+ * Recognizable WhatsApp emblem (speech balloon containing phone receiver).
+ */
+export function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={cn("h-4 w-4 shrink-0", className)}
+    >
+      <path
+        d="M12.04 2a9.94 9.94 0 0 0-8.61 14.91L2 22l5.22-1.37A9.95 9.95 0 1 0 12.04 2Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M16.47 14.23c-.22-.11-1.32-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.22-.58.72-.71.87-.13.15-.26.17-.48.06-.22-.11-.95-.35-1.81-1.12-.67-.6-1.12-1.34-1.25-1.56-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.08-.15.04-.28-.02-.39-.05-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.06-.59.28-.2.22-.78.76-.78 1.86 0 1.1.8 2.16.91 2.31.11.15 1.57 2.4 3.81 3.36 1.38.6 1.92.65 2.61.55.42-.06 1.29-.53 1.47-1.04.19-.51.19-.95.13-1.04-.05-.09-.2-.15-.43-.26Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
 
 interface CallButtonProps {
   label?: string;
@@ -35,6 +60,7 @@ export function CallButton({
   return (
     <a
       href={siteConfig.contact.phoneHref}
+      aria-label={`Open phone dialer with ${siteConfig.contact.phoneDisplay}`}
       className={cn(
         "inline-flex items-center justify-center gap-2.5 rounded-sm font-semibold uppercase transition-all duration-200",
         styles[variant],
@@ -156,7 +182,7 @@ export function WhatsAppButton({
         className
       )}
     >
-      <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <WhatsAppIcon className="h-3.5 w-3.5" />
       <span>{label}</span>
     </a>
   );

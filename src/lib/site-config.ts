@@ -75,5 +75,5 @@ export const siteConfig = {
 
 export function buildWhatsAppUrl(prefilledMessage: string): string {
   const digits = siteConfig.contact.whatsappNumber.replace(/[^\d]/g, "");
-  return `https://wa.me/${digits}?text=${encodeURIComponent(prefilledMessage)}`;
+  return `https://api.whatsapp.com/send?phone=${digits}&text=${encodeURIComponent(prefilledMessage)}`;
 }

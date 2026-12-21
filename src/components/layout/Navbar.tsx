@@ -53,13 +53,6 @@ export function Navbar() {
               })}
             </nav>
 
-            <Link
-              href="/contact#enquiry-form"
-              className="hidden rounded-sm bg-burgundy px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors duration-150 hover:bg-burgundy-deep md:inline-flex"
-            >
-              Book a Driver
-            </Link>
-
             <button
               type="button"
               onClick={() => setMenuOpen(true)}

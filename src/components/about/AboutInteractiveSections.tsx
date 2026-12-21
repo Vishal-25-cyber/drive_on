@@ -50,7 +50,7 @@ export function AboutValuesInteractive() {
   return (
     <section
       aria-labelledby="values-heading"
-      className="flex items-center border-t border-charcoal/10 bg-pure py-12 sm:py-14 lg:min-h-[calc(100svh-84px)]"
+      className="flex items-center border-t border-charcoal/10 bg-pure py-12 sm:py-14 lg:min-h-[calc(100svh-68px)]"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
@@ -180,7 +180,7 @@ export function AboutAudienceWings() {
   return (
     <section
       aria-label="Customers we serve"
-      className="flex items-center border-t border-charcoal/10 bg-ivory py-12 sm:py-14 lg:min-h-[calc(100svh-84px)]"
+      className="flex items-center border-t border-charcoal/10 bg-ivory py-12 sm:py-14 lg:min-h-[calc(100svh-68px)]"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
         <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">

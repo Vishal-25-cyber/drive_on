@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 
 export interface SendMailOptions {
+  channel?: "contact" | "careers";
   subject: string;
   replyTo?: string;
   text: string;
@@ -13,20 +14,38 @@ export interface MailDeliveryResult {
   detail?: string;
 }
 
+function resolveCompanyReceiver(channel: "contact" | "careers"): string {
+  if (channel === "careers") {
+    return (
+      process.env.CAREERS_RECEIVER_EMAIL?.trim() ||
+      process.env.CONTACT_RECEIVER_EMAIL?.trim() ||
+      process.env.NEXT_PUBLIC_BUSINESS_EMAIL?.trim() ||
+      ""
+    );
+  }
+
+  return (
+    process.env.CONTACT_RECEIVER_EMAIL?.trim() ||
+    process.env.NEXT_PUBLIC_BUSINESS_EMAIL?.trim() ||
+    ""
+  );
+}
+
 export async function sendBusinessEmail(
   options: SendMailOptions
 ): Promise<MailDeliveryResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL?.trim();
+  const receiverEmail = resolveCompanyReceiver(options.channel ?? "contact");
   const fromEmail =
-    process.env.RESEND_FROM_EMAIL?.trim() || "Drive ON Website <onboarding@resend.dev>";
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    "Drive ON Website <onboarding@resend.dev>";
 
   if (!apiKey || !receiverEmail) {
     return {
       sent: false,
       reason: "CONFIG_MISSING",
       detail:
-        "Online email delivery is not configured yet (RESEND_API_KEY or CONTACT_RECEIVER_EMAIL missing).",
+        "Company email routing is ready; awaiting RESEND_API_KEY and CONTACT_RECEIVER_EMAIL / NEXT_PUBLIC_BUSINESS_EMAIL.",
     };
   }
 

@@ -6,7 +6,6 @@ import {
   KeyRound,
   Mail,
   MapPin,
-  MessageCircle,
   PhoneCall,
   ShieldCheck,
   Users,
@@ -14,6 +13,7 @@ import {
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { BrandMark } from "@/components/shared/BrandMark";
 import { CurrentYear } from "@/components/shared/CurrentYear";
+import { WhatsAppIcon } from "@/components/shared/ActionButtons";
 
 const FOOTER_LINKS = [
   { href: "/", label: "Home", Icon: Home },
@@ -96,10 +96,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 whitespace-nowrap text-gold transition-colors hover:text-ivory"
                 >
-                  <MessageCircle
-                    className="h-3.5 w-3.5 shrink-0"
-                    aria-hidden="true"
-                  />
+                  <WhatsAppIcon className="h-3.5 w-3.5" />
                   <span>WhatsApp</span>
                 </a>
 
