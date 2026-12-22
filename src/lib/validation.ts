@@ -1,7 +1,9 @@
-import { CAREER_ROLES, SERVICES } from "@/lib/constants";
+import { CAREER_ROLES, NAV_LINKS, SERVICES } from "@/lib/constants";
 import { normalizeIndianPhone, sanitizeText } from "@/lib/utils";
 import type {
   CareerApplicationPayload,
+  ChatHistoryTurn,
+  ChatRequestPayload,
   ContactEnquiryPayload,
 } from "@/types";
 
@@ -175,6 +177,62 @@ export function validateCareerApplication(
       message: message || undefined,
       website,
       formStartedAt,
+    },
+  };
+}
+
+export const CHAT_MAX_MESSAGE_LENGTH = 800;
+export const CHAT_MAX_HISTORY_TURNS = 12;
+const CHAT_MAX_HISTORY_ITEM_LENGTH = 1500;
+const CONTROL_CHARS_REGEX = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+
+const ALLOWED_ROUTE_PATHS: Set<string> = new Set(
+  NAV_LINKS.map((link) => link.href)
+);
+
+function cleanChatString(value: unknown, maxLength: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(CONTROL_CHARS_REGEX, "").trim().slice(0, maxLength);
+}
+
+export function validateChatRequest(
+  raw: Record<string, unknown>
+): ValidationResult<ChatRequestPayload> {
+  const errors: Record<string, string> = {};
+  const message = cleanChatString(raw.message, CHAT_MAX_MESSAGE_LENGTH);
+
+  if (!message) {
+    errors.message = "Please type a question or message before sending.";
+    return { valid: false, errors };
+  }
+
+  const rawPage = cleanChatString(raw.currentPage, 60);
+  const basePage = rawPage.split(/[?#]/)[0] || "/";
+  const currentPage = ALLOWED_ROUTE_PATHS.has(basePage) ? basePage : "/";
+
+  const rawHistory = Array.isArray(raw.history) ? raw.history : [];
+  const sanitizedHistory: ChatHistoryTurn[] = [];
+
+  for (const item of rawHistory.slice(-CHAT_MAX_HISTORY_TURNS)) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as Record<string, unknown>;
+    const role = record.role;
+    if (role !== "user" && role !== "assistant") continue;
+    const content = cleanChatString(
+      record.content,
+      CHAT_MAX_HISTORY_ITEM_LENGTH
+    );
+    if (!content) continue;
+    sanitizedHistory.push({ role, content });
+  }
+
+  return {
+    valid: true,
+    errors: {},
+    data: {
+      message,
+      history: sanitizedHistory,
+      currentPage,
     },
   };
 }

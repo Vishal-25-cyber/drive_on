@@ -171,7 +171,7 @@ export function CareersInteractiveSection() {
       <section
         id="open-positions"
         aria-labelledby="positions-heading"
-        className="scroll-mt-20 border-t border-gold/25 bg-charcoal py-14 text-ivory sm:py-20"
+        className="scroll-mt-[68px] border-t border-gold/25 bg-charcoal py-14 text-ivory sm:py-20"
       >
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <div className="flex flex-col justify-between gap-4 border-b border-ivory/15 pb-8 md:flex-row md:items-end">
@@ -393,7 +393,7 @@ export function CareersInteractiveSection() {
       <section
         id="career-application-form"
         aria-labelledby="apply-form-heading"
-        className="relative scroll-mt-[68px] overflow-hidden border-t border-gold/35 bg-pure"
+        className="relative flex min-h-[calc(100dvh-68px)] scroll-mt-[68px] items-stretch overflow-hidden border-t border-gold/35 bg-pure"
       >
         {/* Edge-to-Edge Obsidian Charcoal Left Backdrop (Extended Left of Container) */}
         <div
@@ -401,10 +401,10 @@ export function CareersInteractiveSection() {
           className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 bg-charcoal lg:block"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1440px]">
-          <div className="grid lg:grid-cols-12 lg:items-stretch">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px]">
+          <div className="grid w-full lg:grid-cols-12 lg:items-stretch">
             {/* Left Dark Candidate Dispatch Panel */}
-            <div className="flex flex-col justify-between bg-charcoal px-4 py-10 text-ivory sm:px-8 sm:py-12 lg:col-span-5 lg:px-12 lg:py-12">
+            <div className="flex flex-col justify-center gap-7 bg-charcoal px-4 py-10 text-ivory sm:px-8 sm:py-12 lg:col-span-5 lg:px-12 lg:py-14">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
                   How to Apply
@@ -431,7 +431,7 @@ export function CareersInteractiveSection() {
                 </div>
               </div>
 
-              <div className="mt-7 space-y-3 border-t border-ivory/15 pt-6">
+              <div className="space-y-3 border-t border-ivory/15 pt-6">
                 <a
                   href={siteConfig.contact.phoneHref}
                   className="flex w-full items-center justify-center gap-2.5 rounded-sm bg-gold px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-charcoal transition-colors hover:bg-ivory"
@@ -472,7 +472,7 @@ export function CareersInteractiveSection() {
             </div>
 
             {/* Right Clean Application Form */}
-            <div className="bg-pure px-4 py-10 sm:px-8 sm:py-12 lg:col-span-7 lg:px-12 lg:py-12">
+            <div className="flex flex-col justify-center bg-pure px-4 py-10 sm:px-8 sm:py-12 lg:col-span-7 lg:px-12 lg:py-14">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-charcoal/10 pb-4">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-burgundy">
                   Candidate Application Details

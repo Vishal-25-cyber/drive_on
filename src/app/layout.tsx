@@ -9,6 +9,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { MotionProvider } from "@/components/shared/MotionPrimitives";
+import { DriveOnChatbot } from "@/components/chat/DriveOnChatbot";
 import { getLocalBusinessJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <PageTransition>{children}</PageTransition>
           </main>
           <Footer />
+          <DriveOnChatbot />
         </MotionProvider>
       </body>
     </html>

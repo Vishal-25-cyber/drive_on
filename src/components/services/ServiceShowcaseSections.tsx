@@ -128,7 +128,7 @@ export function ServiceShowcaseSections() {
       {/* ================================================================= */}
       {/* HERO: MATCHES HOME HERO PROPORTIONS — CLEAN EDITORIAL SPLIT       */}
       {/* ================================================================= */}
-      <section className="relative flex min-h-[calc(100dvh-64px)] items-center overflow-hidden bg-ivory text-charcoal">
+      <section className="relative flex min-h-[calc(100dvh-68px)] items-center overflow-hidden bg-ivory text-charcoal">
         {/* Obsidian Charcoal & Champagne Gold Architectural Backdrop on Right */}
         <div
           aria-hidden="true"
@@ -251,7 +251,7 @@ export function ServiceShowcaseSections() {
       <section
         id="services-zigzag"
         aria-labelledby="services-zigzag-heading"
-        className="scroll-mt-20 border-t border-charcoal/10 bg-pure py-14 sm:py-20"
+        className="scroll-mt-[68px] border-t border-charcoal/10 bg-pure py-14 sm:py-20"
       >
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
           {/* Header + Clean Category Filter */}

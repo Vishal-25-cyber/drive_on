@@ -76,3 +76,37 @@ export interface ApiSubmissionResponse {
   code?: "SENT" | "CONFIG_MISSING" | "VALIDATION_ERROR" | "RATE_LIMITED" | "SEND_FAILED";
   fieldErrors?: Record<string, string>;
 }
+
+export type ChatRole = "user" | "assistant";
+
+export interface ChatHistoryTurn {
+  role: ChatRole;
+  content: string;
+}
+
+export interface ChatMessage extends ChatHistoryTurn {
+  id: string;
+  createdAt: string;
+}
+
+export interface ChatRequestPayload {
+  message: string;
+  history: ChatHistoryTurn[];
+  currentPage?: string;
+}
+
+export type ChatApiErrorCode =
+  | "OK"
+  | "CONFIG_MISSING"
+  | "VALIDATION_ERROR"
+  | "RATE_LIMITED"
+  | "UPSTREAM_ERROR";
+
+export interface ChatApiResponse {
+  ok: boolean;
+  reply?: string;
+  engine?: "openai" | "grounded-fallback";
+  code?: ChatApiErrorCode;
+  error?: string;
+  retryAfterSeconds?: number;
+}

@@ -4,25 +4,46 @@ interface RateLimitEntry {
 }
 
 const store = new Map<string, RateLimitEntry>();
-const WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-const MAX_REQUESTS_PER_WINDOW = 6;
+const DEFAULT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const DEFAULT_MAX_REQUESTS = 6;
 
-export function checkRateLimit(clientKey: string): {
+export interface RateLimitOptions {
+  maxRequests?: number;
+  windowMs?: number;
+}
+
+function pruneExpiredEntries(now: number): void {
+  if (store.size < 500) return;
+  for (const [key, entry] of store.entries()) {
+    if (entry.resetAt <= now) {
+      store.delete(key);
+    }
+  }
+}
+
+export function checkRateLimit(
+  clientKey: string,
+  options?: RateLimitOptions
+): {
   allowed: boolean;
   retryAfterSeconds?: number;
 } {
+  const maxRequests = options?.maxRequests ?? DEFAULT_MAX_REQUESTS;
+  const windowMs = options?.windowMs ?? DEFAULT_WINDOW_MS;
   const now = Date.now();
+  pruneExpiredEntries(now);
+
   const entry = store.get(clientKey);
 
   if (!entry || entry.resetAt <= now) {
     store.set(clientKey, {
       count: 1,
-      resetAt: now + WINDOW_MS,
+      resetAt: now + windowMs,
     });
     return { allowed: true };
   }
 
-  if (entry.count >= MAX_REQUESTS_PER_WINDOW) {
+  if (entry.count >= maxRequests) {
     return {
       allowed: false,
       retryAfterSeconds: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
