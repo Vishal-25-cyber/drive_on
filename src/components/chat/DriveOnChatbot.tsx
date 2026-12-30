@@ -145,7 +145,7 @@ function renderAssistantContent(
               className={cn(
                 lineIdx > 0 ? "mt-1" : undefined,
                 blockIdx === 1 &&
-                  trimmed === "Your Car. Our Driver." &&
+                  trimmed === siteConfig.brand.tagline &&
                   "font-display text-[15px] italic font-semibold tracking-wide text-gold"
               )}
             >
@@ -278,7 +278,7 @@ export function DriveOnChatbot() {
           setErrorBanner({
             message:
               data?.error ||
-              `Unable to reach the Drive ON Assistant right now. Please call ${siteConfig.contact.phoneDisplay} directly.`,
+              `Unable to reach the HAPYRYD Assistant right now. Please call ${siteConfig.contact.phoneDisplay} directly.`,
             lastFailedPrompt: trimmed,
           });
           return;
@@ -389,13 +389,14 @@ export function DriveOnChatbot() {
                 <div className="relative z-10 flex items-center justify-between gap-3">
                   <div>
                     <h2 className="font-display text-2xl font-semibold leading-none tracking-tight text-ivory">
-                      Drive <span className="text-gold">ON</span>{" "}
+                      <span className="text-ivory">HAPY</span>
+                      <span className="text-gold">RYD</span>{" "}
                       <span className="font-sans text-xs font-normal tracking-normal text-ivory/75">
                         Assistant
                       </span>
                     </h2>
                     <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-gold/90">
-                      Your Car. Our Driver.
+                      {siteConfig.brand.tagline}
                     </p>
                   </div>
 
@@ -568,7 +569,7 @@ export function DriveOnChatbot() {
               >
                 <div className="flex items-center gap-2 rounded-full border border-gold/25 bg-[#18181D] py-1 pr-1 pl-4 transition-colors focus-within:border-gold/75">
                   <label htmlFor="driveon-chat-input" className="sr-only">
-                    Ask Drive ON AI Assistant a question
+                    Ask HAPYRYD AI Assistant a question
                   </label>
                   <textarea
                     id="driveon-chat-input"
@@ -578,7 +579,7 @@ export function DriveOnChatbot() {
                     maxLength={CHAT_MAX_MESSAGE_LENGTH}
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={handleTextareaKeyDown}
-                    placeholder="Ask anything about Drive ON..."
+                    placeholder="Ask anything about HAPYRYD..."
                     className="max-h-20 min-h-[24px] flex-1 resize-none bg-transparent py-1 text-[13px] text-ivory placeholder:text-ivory/40 focus:outline-none"
                   />
                   <button
@@ -603,7 +604,7 @@ export function DriveOnChatbot() {
             key="drive-on-classic-car-launcher"
             type="button"
             onClick={() => setIsOpen(true)}
-            aria-label="Open Drive ON AI Assistant"
+            aria-label="Open HAPYRYD AI Assistant"
             aria-expanded={false}
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -611,13 +612,13 @@ export function DriveOnChatbot() {
             whileHover={{ scale: 1.07 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.18 }}
-            title="Drive ON AI Assistant"
+            title="HAPYRYD AI Assistant"
             className="group fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border-2 border-gold/85 bg-charcoal p-0.5 shadow-[0_14px_34px_rgba(0,0,0,0.62)] hover:border-gold sm:right-6 sm:bottom-6 sm:h-15 sm:w-15"
           >
             <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-charcoal">
               <Image
                 src={CLASSIC_CAR_IMAGE_SRC}
-                alt="Drive ON AI Assistant"
+                alt="HAPYRYD AI Assistant"
                 fill
                 sizes="60px"
                 priority

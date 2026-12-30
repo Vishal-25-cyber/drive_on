@@ -205,7 +205,7 @@ function ContactEnquiryFormFields({
     }
   };
 
-  const whatsappSummary = `Hello Drive ON, booking enquiry for ${serviceType}. Name: ${fullName || "-"}, Mobile: ${phone || "-"}, Pickup Area: ${pickupArea || "-"}, Preferred Time: ${preferredDateTime || "Flexible"}. Details: ${message || "-"}`;
+  const whatsappSummary = `Hello HAPYRYD, booking enquiry for ${serviceType}. Name: ${fullName || "-"}, Mobile: ${phone || "-"}, Pickup Area: ${pickupArea || "-"}, Preferred Time: ${preferredDateTime || "Flexible"}. Details: ${message || "-"}`;
 
   return (
     <div className="flex h-full flex-col justify-center border border-gold/35 bg-charcoal-soft p-5 text-ivory shadow-2xl sm:p-7">
@@ -240,7 +240,7 @@ function ContactEnquiryFormFields({
           </label>
           <div
             role="group"
-            aria-label="Select Drive ON service"
+            aria-label="Select HAPYRYD service"
             className="mt-2 flex flex-wrap gap-1.5"
           >
             {SERVICES.map((service) => {

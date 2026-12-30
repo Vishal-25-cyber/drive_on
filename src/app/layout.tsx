@@ -44,15 +44,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.seo.siteUrl),
   title: {
-    default: "Acting Driver in Coimbatore | Valet Parking | Drive ON",
-    template: "%s | Drive ON Coimbatore",
+    default: "Acting Driver in Coimbatore | Valet Parking | HAPYRYD",
+    template: "%s | HAPYRYD Coimbatore",
   },
   description:
     "Book a professional acting driver for your own car in Coimbatore. Night safe drive, outstation trips, valet parking and wedding parking management. Call now.",
-  applicationName: "Drive ON",
-  authors: [{ name: "Drive ON Coimbatore" }],
-  creator: "Drive ON",
-  publisher: "Drive ON",
+  applicationName: "HAPYRYD",
+  authors: [{ name: "HAPYRYD Coimbatore" }],
+  creator: "HAPYRYD",
+  publisher: "HAPYRYD",
   formatDetection: {
     telephone: true,
     email: true,
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Drive ON",
+    siteName: "HAPYRYD",
   },
 };
 

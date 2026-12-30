@@ -161,7 +161,7 @@ export function CareersInteractiveSection() {
     }
   };
 
-  const whatsappApplicationSummary = `Hello Drive ON, I would like to apply for ${selectedPosition}. Name: ${fullName || "-"}, Mobile: ${mobileNumber || "-"}, Area: ${area || "-"}, Experience: ${drivingExperience || "-"}. ${message ? `Note: ${message}` : ""}`;
+  const whatsappApplicationSummary = `Hello HAPYRYD, I would like to apply for ${selectedPosition}. Name: ${fullName || "-"}, Mobile: ${mobileNumber || "-"}, Area: ${area || "-"}, Experience: ${drivingExperience || "-"}. ${message ? `Note: ${message}` : ""}`;
 
   return (
     <>
@@ -186,7 +186,7 @@ export function CareersInteractiveSection() {
                 id="positions-heading"
                 className="mt-2.5 font-display text-4xl font-medium tracking-tight text-ivory sm:text-5xl"
               >
-                Choose Your Role at Drive ON
+                Choose Your Role at HAPYRYD
               </h2>
             </div>
 
@@ -308,7 +308,7 @@ export function CareersInteractiveSection() {
                 Professional Standards
               </h2>
               <p className="mt-2 text-sm text-charcoal/75">
-                Every team member represents Drive ON at private residences and
+                Every team member represents HAPYRYD at private residences and
                 Coimbatore&apos;s hospitality venues.
               </p>
 

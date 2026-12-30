@@ -63,7 +63,7 @@ export async function POST(request: Request) {
         code: "VALIDATION_ERROR",
         error:
           validation.errors.message ||
-          "Please enter a valid question for Drive ON.",
+          "Please enter a valid question for HAPYRYD.",
       },
       { status: 400 }
     );
@@ -138,10 +138,10 @@ export async function POST(request: Request) {
     if (error instanceof OpenAI.APIError) {
       const status = error.status ?? 502;
       console.error(
-        `[Drive ON Chat] OpenAI API error (status=${status}, type=${error.type ?? "unknown"}), using grounded fallback`
+        `[HAPYRYD Chat] OpenAI API error (status=${status}, type=${error.type ?? "unknown"}), using grounded fallback`
       );
     } else {
-      console.error("[Drive ON Chat] Unexpected chat completion error, using grounded fallback");
+      console.error("[HAPYRYD Chat] Unexpected chat completion error, using grounded fallback");
     }
 
     const fallbackReply = generateGroundedFallbackReply({

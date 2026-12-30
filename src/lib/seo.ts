@@ -61,7 +61,7 @@ export function getLocalBusinessJsonLd() {
     name: siteConfig.brand.name,
     slogan: siteConfig.brand.tagline,
     description:
-      "Drive ON provides professional acting drivers for customers' own vehicles and valet parking services for hotels, restaurants, weddings and events in Coimbatore.",
+      "HAPYRYD provides professional acting drivers for customers' own vehicles and valet parking services for hotels, restaurants, weddings and events in Coimbatore.",
     url: siteConfig.seo.siteUrl,
     telephone: siteConfig.contact.phoneInternationalDisplay,
     areaServed: {
@@ -83,7 +83,7 @@ export function getLocalBusinessJsonLd() {
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Drive ON Services",
+      name: "HAPYRYD Services",
       itemListElement: [
         {
           "@type": "Offer",

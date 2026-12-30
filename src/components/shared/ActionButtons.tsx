@@ -150,7 +150,7 @@ interface WhatsAppButtonProps {
 }
 
 export function WhatsAppButton({
-  message = "Hello Drive ON, I would like to enquire about booking a driver / valet service in Coimbatore.",
+  message = "Hello HAPYRYD, I would like to enquire about booking a driver / valet service in Coimbatore.",
   label = "WhatsApp Enquiry",
   variant = "outline-dark",
   size = "md",

@@ -13,13 +13,13 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us | Acting Driver & Valet Parking Company Coimbatore",
   description:
-    "Drive ON is a Coimbatore-based acting driver and valet parking company connecting car owners with reliable drivers and venues with professional valet teams.",
+    "HAPYRYD is a Coimbatore-based acting driver and valet parking company connecting car owners with reliable drivers and venues with professional valet teams.",
   path: "/about",
   keywords: [
     "acting driver and valet parking company Coimbatore",
     "professional drivers",
     "event parking team",
-    "Drive ON Coimbatore",
+    "HAPYRYD Coimbatore",
   ],
   image: "/images/driveon-about-cockpit.jpg",
 });
@@ -64,7 +64,7 @@ export default function AboutPage() {
                   className="h-1.5 w-1.5 rotate-45 bg-gold-dark"
                 />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark sm:text-xs">
-                  About Drive ON &bull; Coimbatore
+                  About HAPYRYD &bull; Coimbatore
                 </span>
               </div>
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
               </h1>
 
               <p className="mt-6 max-w-lg border-l-2 border-gold/70 pl-5 text-base leading-[1.75] text-charcoal/80 sm:text-[17px]">
-                Drive ON is a Coimbatore-based driver and parking service. We
+                HAPYRYD is a Coimbatore-based driver and parking service. We
                 connect people who need a reliable driver for their own car
                 with venues that need professional valet staff.
               </p>
@@ -104,7 +104,7 @@ export default function AboutPage() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
                     <Image
                       src="/images/driveon-about-cockpit.jpg"
-                      alt="Drive ON professional chauffeur driving a client's sedan along a tree-lined Coimbatore boulevard at dusk"
+                      alt="HAPYRYD professional chauffeur driving a client's sedan along a tree-lined Coimbatore boulevard at dusk"
                       fill
                       preload
                       sizes="(max-width: 1024px) 100vw, 620px"

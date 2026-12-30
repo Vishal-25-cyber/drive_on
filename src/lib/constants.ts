@@ -21,7 +21,7 @@ export const HOME_HIGHLIGHTS = [
     href: "/services#acting-driver",
     code: "01",
     image: "/images/driveon-service-acting.jpg",
-    imageAlt: "Drive ON acting driver beside a client car in Coimbatore",
+    imageAlt: "HAPYRYD acting driver beside a client car in Coimbatore",
   },
   {
     title: "Night Safe Drive",
@@ -29,7 +29,7 @@ export const HOME_HIGHLIGHTS = [
     href: "/services#night-safe-drive",
     code: "02",
     image: "/images/driveon-service-night.jpg",
-    imageAlt: "Drive ON night safe driver driving along a city road at night",
+    imageAlt: "HAPYRYD night safe driver driving along a city road at night",
   },
   {
     title: "Valet Parking",
@@ -37,7 +37,7 @@ export const HOME_HIGHLIGHTS = [
     href: "/services#valet-parking",
     code: "03",
     image: "/images/driveon-service-valet.jpg",
-    imageAlt: "Drive ON valet attendant holding a numbered key tag at a venue entrance",
+    imageAlt: "HAPYRYD valet attendant holding a numbered key tag at a venue entrance",
   },
   {
     title: "Wedding and Event Parking",
@@ -45,7 +45,7 @@ export const HOME_HIGHLIGHTS = [
     href: "/services#wedding-event-parking",
     code: "04",
     image: "/images/driveon-service-wedding.jpg",
-    imageAlt: "Drive ON wedding valet supervisors coordinating guest arrivals",
+    imageAlt: "HAPYRYD wedding valet supervisors coordinating guest arrivals",
   },
 ] as const;
 
@@ -65,7 +65,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     image: "/images/driveon-service-acting.jpg",
     imageAlt:
-      "Uniformed Drive ON acting driver standing beside a client sedan along a tree-lined Coimbatore avenue",
+      "Uniformed HAPYRYD acting driver standing beside a client sedan along a tree-lined Coimbatore avenue",
     accentLabel: "Personal & Family Mobility",
     enquiryTopic: "Acting Driver",
   },
@@ -84,7 +84,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     image: "/images/driveon-service-night.jpg",
     imageAlt:
-      "Drive ON night driver guiding a personal car smoothly along a warmly lit Coimbatore boulevard at night",
+      "HAPYRYD night driver guiding a personal car smoothly along a warmly lit Coimbatore boulevard at night",
     accentLabel: "Evening & Late-Night Safety",
     enquiryTopic: "Night Safe Drive",
   },
@@ -122,7 +122,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     image: "/images/driveon-service-valet.jpg",
     imageAlt:
-      "Neatly uniformed Drive ON valet attendant receiving a guest sedan under a warm hotel entrance porch",
+      "Neatly uniformed HAPYRYD valet attendant receiving a guest sedan under a warm hotel entrance porch",
     accentLabel: "Hotels, Bars & Venues",
     enquiryTopic: "Valet Parking",
   },

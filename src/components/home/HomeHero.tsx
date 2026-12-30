@@ -55,14 +55,14 @@ export function HomeHero() {
             </div>
 
             <h1 className="mt-6 font-display text-5xl font-semibold tracking-tight text-charcoal sm:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] xl:leading-[0.96]">
-              <span className="block">Your Car.</span>
+              <span className="block">Happy Rides.</span>
               <span className="mt-1 block italic text-gold-dark">
-                Our Driver.
+                Trusted Drivers.
               </span>
             </h1>
 
             <p className="mt-6 max-w-lg text-base leading-[1.75] text-charcoal/80 sm:text-[17px]">
-              Drive ON gets you where you need to go in your own car, without
+              HAPYRYD gets you where you need to go in your own car, without
               the stress of driving or parking. We serve individuals,
               families, hotels, restaurants and event organisers in
               Coimbatore.
@@ -104,7 +104,7 @@ export function HomeHero() {
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-charcoal">
                 <Image
                   src="/images/driveon-hero-chauffeur.jpg"
-                  alt="Uniformed Drive ON acting driver opening the rear passenger door of a luxury sedan under warm hotel canopy lighting in Coimbatore"
+                  alt="Uniformed HAPYRYD acting driver opening the rear passenger door of a luxury sedan under warm hotel canopy lighting in Coimbatore"
                   fill
                   preload
                   sizes="(max-width: 1024px) 100vw, 58vw"

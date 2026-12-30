@@ -13,7 +13,7 @@ export default function NotFound() {
           Route Not Found
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-charcoal/75 sm:text-base">
-          The page you requested is unavailable. Return to the Drive ON homepage
+          The page you requested is unavailable. Return to the HAPYRYD homepage
           or call our Coimbatore dispatch desk directly.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

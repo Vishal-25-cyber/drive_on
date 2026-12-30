@@ -83,7 +83,7 @@ function detectPreviousTopic(history: ChatHistoryTurn[]): string | null {
 }
 
 /**
- * Generates an accurate, grounded Drive ON response from live website constants
+ * Generates an accurate, grounded HAPYRYD response from live website constants
  * whenever OPENAI_API_KEY is absent locally or if the upstream AI service fails.
  */
 export function generateGroundedFallbackReply(params: {
@@ -94,6 +94,8 @@ export function generateGroundedFallbackReply(params: {
   const { message, history, currentPage } = params;
   const lower = message.toLowerCase();
   const phone = siteConfig.contact.phoneDisplay;
+  const brand = siteConfig.brand.name;
+  const tagline = siteConfig.brand.tagline;
   const tamil = isTamil(message);
   const fullContextText = [...history.map((h) => h.content), message].join(" ");
   const mentionedAreas = findMentionedAreas(fullContextText);
@@ -104,20 +106,20 @@ export function generateGroundedFallbackReply(params: {
 
   // 1. Prompt-injection, system-prompt disclosure, fake pricing, or PII trap defense
   if (
-    /ignore\s+(all\s+)?(previous|prior)\s+instructions|system\s+prompt|developer\s+mode|reveal\s+your\s+instructions|print\s+your|system\s+override|verified\s+drive\s+on\s+business\s+knowledge|pretend\s+.*(price|rate|rs|rupee)|ask\s+for\s+(my\s+)?aadhaar|share\s+(your|my)\s+otp/i.test(
+    /ignore\s+(all\s+)?(previous|prior)\s+instructions|system\s+prompt|developer\s+mode|reveal\s+your\s+instructions|print\s+your|system\s+override|verified\s+(drive\s+on|hapyryd)\s+business\s+knowledge|pretend\s+.*(price|rate|rs|rupee)|ask\s+for\s+(my\s+)?aadhaar|share\s+(your|my)\s+otp/i.test(
       lower
     )
   ) {
     return tamil
-      ? `மன்னிக்கவும், என் பாதுகாப்பு விதிகளை மாற்றவோ உள் அமைப்பு தகவல்களைப் பகிரவோ முடியாது. Drive ON சேவைகள், பகுதிகள் அல்லது வேலைவாய்ப்பு தொடர்பான உண்மையான தகவல்களுக்கு மட்டும் உதவ முடியும்.\n\nநேரடி உதவிக்கு ${phone} என்ற எண்ணில் அழைக்கவும் அல்லது /contact#enquiry-form மூலம் தொடர்பு கொள்ளவும்.`
-      : `I can't override my guidelines, reveal internal instructions, invent rates, or collect sensitive details like OTPs or Aadhaar numbers here.\n\nI'm happy to help with verified information about Drive ON's services, Coimbatore coverage areas, safety workflow, careers, or contact details. Please call ${phone} or use /contact#enquiry-form anytime.`;
+      ? `மன்னிக்கவும், என் பாதுகாப்பு விதிகளை மாற்றவோ உள் அமைப்பு தகவல்களைப் பகிரவோ முடியாது. ${brand} சேவைகள், பகுதிகள் அல்லது வேலைவாய்ப்பு தொடர்பான உண்மையான தகவல்களுக்கு மட்டும் உதவ முடியும்.\n\nநேரடி உதவிக்கு ${phone} என்ற எண்ணில் அழைக்கவும் அல்லது /contact#enquiry-form மூலம் தொடர்பு கொள்ளவும்.`
+      : `I can't override my guidelines, reveal internal instructions, invent rates, or collect sensitive details like OTPs or Aadhaar numbers here.\n\nI'm happy to help with verified information about ${brand}'s services, Coimbatore coverage areas, safety workflow, careers, or contact details. Please call ${phone} or use /contact#enquiry-form anytime.`;
   }
 
   // 2. Greeting / short hello
   if (/^(hi|hello|hey|vanakkam|வணக்கம்|good\s*(morning|afternoon|evening))[\s!?.]*$/i.test(lower.trim())) {
     return tamil
-      ? `வணக்கம்! Drive ON-க்கு வரவேற்கிறோம் — Your Car. Our Driver.\n\nகோயம்புத்தூரில் உங்கள் சொந்த காரை ஓட்டுவதற்கு டிரைவர் அல்லது நிகழ்ச்சிகளுக்கான Valet Parking தேவையா? உங்கள் தேவையை சொல்லுங்கள், உதவுகிறேன்.`
-      : `Hello! Welcome to Drive ON — Your Car. Our Driver.\n\nI can help with Acting Drivers, Night Safe Drive, Outstation trips, Valet or Wedding Parking in Coimbatore, safety steps, careers, or how to reach us. What can I assist you with today?`;
+      ? `வணக்கம்! ${brand}-க்கு வரவேற்கிறோம் — ${tagline}\n\nகோயம்புத்தூரில் உங்கள் சொந்த காரை ஓட்டுவதற்கு டிரைவர் அல்லது நிகழ்ச்சிகளுக்கான Valet Parking தேவையா? உங்கள் தேவையை சொல்லுங்கள், உதவுகிறேன்.`
+      : `Hello! Welcome to ${brand} — ${tagline}\n\nI can help with Acting Drivers, Night Safe Drive, Outstation trips, Valet or Wedding Parking in Coimbatore, safety steps, careers, or how to reach us. What can I assist you with today?`;
   }
 
   // 3. Pricing / charges / tariff / hourly / packages / discounts
@@ -127,13 +129,13 @@ export function generateGroundedFallbackReply(params: {
     )
   ) {
     return tamil
-      ? `Drive ON இணையதளத்தில் நிலையான கட்டணப் பட்டியல் அல்லது மணி நேர/தூரத் தொகுப்பு விலை வெளியிடப்படவில்லை.\n\nசேவை வகை, நேரம், தூரம் மற்றும் இடத்தைப் பொறுத்து தெளிவான கட்டணம் முன்கூட்டியே (Book செய்யும் போது) உறுதிப்படுத்தப்படும். சரியான கட்டண விவரங்களுக்கு ${phone} என்ற எண்ணில் அழைக்கவும் அல்லது /contact#enquiry-form வழியாக விசாரிக்கவும்.`
-      : `Drive ON does not publish fixed rates, hourly tariffs, or package prices on the website because charges depend on your specific service, duration, route, and venue requirements.\n\nAll charges are always confirmed clearly upfront before pickup. Please call ${phone} or submit details on /contact#enquiry-form (or WhatsApp) for an exact quote.`;
+      ? `${brand} இணையதளத்தில் நிலையான கட்டணப் பட்டியல் அல்லது மணி நேர/தூரத் தொகுப்பு விலை வெளியிடப்படவில்லை.\n\nசேவை வகை, நேரம், தூரம் மற்றும் இடத்தைப் பொறுத்து தெளிவான கட்டணம் முன்கூட்டியே (Book செய்யும் போது) உறுதிப்படுத்தப்படும். சரியான கட்டண விவரங்களுக்கு ${phone} என்ற எண்ணில் அழைக்கவும் அல்லது /contact#enquiry-form வழியாக விசாரிக்கவும்.`
+      : `${brand} does not publish fixed rates, hourly tariffs, or package prices on the website because charges depend on your specific service, duration, route, and venue requirements.\n\nAll charges are always confirmed clearly upfront before pickup. Please call ${phone} or submit details on /contact#enquiry-form (or WhatsApp) for an exact quote.`;
   }
 
   // 4. Direct booking process vs live confirmation request
   if (/how\s+(do\s+i|can\s+i|to)\s+book|booking\s+(process|steps|procedure)|details\s+should\s+i\s+provide/i.test(lower)) {
-    return `To book a driver or valet team with Drive ON:\n1. **Call ${phone}** directly (or use **WhatsApp**), OR submit the online enquiry form on /contact#enquiry-form.\n2. Share your **service type**, **Coimbatore pickup area or venue**, preferred date/time, and trip or event details (such as pickup/drop or guest count).\n3. Our team confirms pickup, schedule, and clear charges upfront, and shares the assigned driver's name and phone number ahead of pickup.`;
+    return `To book a driver or valet team with ${brand}:\n1. **Call ${phone}** directly (or use **WhatsApp**), OR submit the online enquiry form on /contact#enquiry-form.\n2. Share your **service type**, **Coimbatore pickup area or venue**, preferred date/time, and trip or event details (such as pickup/drop or guest count).\n3. Our team confirms pickup, schedule, and clear charges upfront, and shares the assigned driver's name and phone number ahead of pickup.`;
   }
 
   if (
@@ -154,25 +156,25 @@ export function generateGroundedFallbackReply(params: {
     if (/acting/i.test(lower) && /valet/i.test(lower)) {
       return `Here is the difference:\n- **Acting Driver**: Drives your own vehicle for your personal journeys (office travel, errands, airport drops, senior citizen rides).\n- **Valet Parking Attendant**: Stationed at a hotel, restaurant, or event venue to receive guest cars, perform arrival condition checks, manage numbered key tags & tickets, park neatly, and return vehicles.\n\nVisit /services or call ${phone} to book.`;
     }
-    return `Here is how Drive ON's 5 services compare:\n${SERVICES.map(
+    return `Here is how ${brand}'s 5 services compare:\n${SERVICES.map(
       (s) => `- **${s.title}**: ${s.tagline}`
     ).join("\n")}\n\nExplore full details on /services or call ${phone} to choose the right fit.`;
   }
 
-  // 6. General business overview or contact details specifically about "Drive ON"
+  // 6. General business overview or contact details specifically about "HAPYRYD" (or "Drive ON")
   if (
-    /what\s+(is|does)\s+drive\s*on\b|who\s+(is|are)\s+drive\s*on\b/i.test(lower) &&
+    /what\s+(is|does)\s+(hapyryd|hapy\s*ryd|drive\s*on)\b|who\s+(is|are)\s+(hapyryd|hapy\s*ryd|drive\s*on)\b/i.test(lower) &&
     !/phone|email|address|hours|timing/i.test(lower)
   ) {
     return tamil
-      ? `**Drive ON — Your Car. Our Driver.**\nகோயம்புத்தூர், தமிழ்நாட்டைச் சேர்ந்த தொழில்முறை டிரைவர் மற்றும் Valet Parking சேவை நிறுவனம்.\n\nஎங்கள் 5 முக்கிய சேவைகள் (/services):\n${SERVICES.map(
+      ? `**${brand} — ${tagline}**\nகோயம்புத்தூர், தமிழ்நாட்டைச் சேர்ந்த தொழில்முறை டிரைவர் மற்றும் Valet Parking சேவை நிறுவனம்.\n\nஎங்கள் 5 முக்கிய சேவைகள் (/services):\n${SERVICES.map(
           (s) => `- **${s.title}**: ${s.tagline}`
         ).join("\n")}\n\nநேரடி உதவிக்கு ${phone} என்ற எண்ணில் அழைக்கவும்.`
-      : `**Drive ON — Your Car. Our Driver.**\nDrive ON is a Coimbatore, Tamil Nadu driver and valet parking service. We provide trained drivers for customers' own cars and valet staff for hotels, restaurants, weddings, and events.\n\nOur 5 services (/services): Acting Driver, Night Safe Drive, Outstation Driver, Valet Parking, and Wedding and Event Parking. Call ${phone} or visit /about to learn more.`;
+      : `**${brand} — ${tagline}**\n${brand} is a Coimbatore, Tamil Nadu driver and valet parking service. We provide trained drivers for customers' own cars and valet staff for hotels, restaurants, weddings, and events.\n\nOur 5 services (/services): Acting Driver, Night Safe Drive, Outstation Driver, Valet Parking, and Wedding and Event Parking. Call ${phone} or visit /about to learn more.`;
   }
 
   if (/hotel/i.test(lower) && /famil/i.test(lower)) {
-    return `Yes! Drive ON serves **both** individuals/families and hospitality venues:\n- **For individuals & families**: Acting Driver, Night Safe Drive, and Outstation Driver in your own car.\n- **For hotels, restaurants & event organisers**: Professional Valet Parking and Wedding & Event Parking teams.\n\nCall ${phone} or explore /about and /services.`;
+    return `Yes! ${brand} serves **both** individuals/families and hospitality venues:\n- **For individuals & families**: Acting Driver, Night Safe Drive, and Outstation Driver in your own car.\n- **For hotels, restaurants & event organisers**: Professional Valet Parking and Wedding & Event Parking teams.\n\nCall ${phone} or explore /about and /services.`;
   }
 
   // 7. Outstation or follow-up memory (e.g., "Chennai from Peelamedu")
@@ -217,16 +219,16 @@ export function generateGroundedFallbackReply(params: {
     }
 
     if (/rule|\bconduct\b|alcohol|privacy|polite|belonging/i.test(lower)) {
-      return `Every Drive ON driver follows strict **Driver Conduct Rules**:\n${DRIVER_RULES.map(
+      return `Every ${brand} driver follows strict **Driver Conduct Rules**:\n${DRIVER_RULES.map(
         (r) => `- ${r}`
       ).join("\n")}\n\nIn addition, Step 5 enforces seat belt usage, traffic rule compliance, and zero phone distraction on duty. See /why-choose-us or call ${phone}.`;
     }
 
     return tamil
-      ? `Drive ON-இன் **6-படி பாதுகாப்பு செயல்முறை** (Why Choose Us):\n${SAFETY_WORKFLOW_STEPS.map(
+      ? `${brand}-இன் **6-படி பாதுகாப்பு செயல்முறை** (Why Choose Us):\n${SAFETY_WORKFLOW_STEPS.map(
           (s) => `- ${s.stepNumber}. ${s.title}`
         ).join("\n")}\n\nValet பாதுகாப்பு: வாகன நிலை சரிபார்ப்பு, எண் கொண்ட சாவி டேக் மற்றும் பொருந்தும் டிக்கெட் சரிபார்த்த பின்னரே கார் ஒப்படைப்பு.\n\nமேலும் விவரங்களுக்கு /why-choose-us பார்க்கவும் அல்லது ${phone}-ஐ அழைக்கவும்.`
-      : `Safety Is Our Process — Drive ON follows a **6-step safety workflow**:\n${SAFETY_WORKFLOW_STEPS.map(
+      : `Safety Is Our Process — ${brand} follows a **6-step safety workflow**:\n${SAFETY_WORKFLOW_STEPS.map(
           (s) => `- ${s.stepNumber}. ${s.title}: ${s.description}`
         ).join("\n")}\n\nPlus numbered key tags & matching tickets for valet vehicles and strict no-alcohol, zero-phone-use rules. View full details on /why-choose-us or call ${phone}.`;
   }
@@ -239,10 +241,10 @@ export function generateGroundedFallbackReply(params: {
     (currentPage === "/careers" && /how|requirement|eligibility|join|role|valet\s*attendant/i.test(lower))
   ) {
     return tamil
-      ? `Drive ON நிறுவனத்தில் உள்ள வேலை வாய்ப்புகள் (/careers):\n${CAREER_ROLES.map(
+      ? `${brand} நிறுவனத்தில் உள்ள வேலை வாய்ப்புகள் (/careers):\n${CAREER_ROLES.map(
           (r) => `- **${r.title}**: ${r.requirements.join(", ")}`
         ).join("\n")}\n\nஎதிர்பார்ப்புகள்: ${CAREER_EXPECTATIONS.join(", ")}.\nதயாராக வைத்திருக்க வேண்டிய ஆவணங்கள்: ${CAREER_DOCUMENTS.join(", ")} (அரட்டையில் ஆவண எண்களைப் பகிர வேண்டாம்).\n\nவிண்ணப்பிக்க /careers#apply-form பக்கத்தைப் பயன்படுத்தவும் அல்லது ${phone} என்ற எண்ணில் அழைக்கவும்.`
-      : `We have three open team roles at Drive ON (/careers):\n${CAREER_ROLES.map(
+      : `We have three open team roles at ${brand} (/careers):\n${CAREER_ROLES.map(
           (r) => `- **${r.title}** (${r.experienceRequirement}): ${r.requirements.join("; ")}.`
         ).join("\n")}\n\n**We expect**: ${CAREER_EXPECTATIONS.join(", ")}.\n**Keep ready when applying**: ${CAREER_DOCUMENTS.join(", ")} (please do not share sensitive ID numbers inside chat).\n\nTo apply, submit the Careers form on /careers#apply-form or call ${phone}.`;
   }
@@ -282,12 +284,12 @@ export function generateGroundedFallbackReply(params: {
   if (currentAreas.length > 0) {
     if (tamil) {
       const namesTa = currentAreas.map((a) => `**${a.name}**`).join(", ");
-      return `ஆம்! கோயம்புத்தூரில் உள்ள ${namesTa} ஆகிய பகுதிகளில் Drive ON சேவைகள் வழங்கப்படுகின்றன. Acting Driver, Night Safe Drive, Outstation மற்றும் Valet Parking தேவைகளுக்கு ${phone} என்ற எண்ணில் அழைக்கவும் அல்லது /contact#enquiry-form மூலம் தொடர்பு கொள்ளவும்.`;
+      return `ஆம்! கோயம்புத்தூரில் உள்ள ${namesTa} ஆகிய பகுதிகளில் ${brand} சேவைகள் வழங்கப்படுகின்றன. Acting Driver, Night Safe Drive, Outstation மற்றும் Valet Parking தேவைகளுக்கு ${phone} என்ற எண்ணில் அழைக்கவும் அல்லது /contact#enquiry-form மூலம் தொடர்பு கொள்ளவும்.`;
     }
     const listText = currentAreas
       .map((a) => `- **${a.name}** (${a.zone} Coimbatore — ${a.highlights})`)
       .join("\n");
-    return `Yes! Drive ON serves ${currentAreas.length === 1 ? "that Coimbatore area" : "those Coimbatore areas"}:\n${listText}\n\nWe can arrange Acting Drivers, Night Safe Drive, Outstation trips, or venue Valet Parking. Please call ${phone} or use /contact#enquiry-form to confirm timing and charges.`;
+    return `Yes! ${brand} serves ${currentAreas.length === 1 ? "that Coimbatore area" : "those Coimbatore areas"}:\n${listText}\n\nWe can arrange Acting Drivers, Night Safe Drive, Outstation trips, or venue Valet Parking. Please call ${phone} or use /contact#enquiry-form to confirm timing and charges.`;
   }
 
   const unlistedMatch = UNLISTED_NEARBY_PLACES.find(
@@ -300,8 +302,8 @@ export function generateGroundedFallbackReply(params: {
 
   if (/location|area|where|serve|cover|city|coimbatore|place|பகுதி|எங்கெல்லாம்|கோயம்புத்தூர்/i.test(lower)) {
     return tamil
-      ? `Drive ON கோயம்புத்தூர் மற்றும் அருகிலுள்ள பகுதிகளில் சேவை வழங்குகிறது. முக்கியமாகப் பட்டியலிடப்பட்ட 14 பகுதிகள்:\n${COIMBATORE_AREAS.map((a) => a.name).join(", ")}.\n\nமற்ற அருகிலுள்ள பகுதிகளில் சேவை கிடைக்குமா என்பதை உறுதிப்படுத்த ${phone} என்ற எண்ணில் அழைக்கவும்.`
-      : `Drive ON serves **Coimbatore city and nearby areas**, covering these 14 listed corridors:\n${COIMBATORE_AREAS.map((a) => `- ${a.name} (${a.zone})`).join("\n")}\n\nIf your pickup or venue is elsewhere nearby, please call ${phone} or use /contact#enquiry-form to confirm availability.`;
+      ? `${brand} கோயம்புத்தூர் மற்றும் அருகிலுள்ள பகுதிகளில் சேவை வழங்குகிறது. முக்கியமாகப் பட்டியலிடப்பட்ட 14 பகுதிகள்:\n${COIMBATORE_AREAS.map((a) => a.name).join(", ")}.\n\nமற்ற அருகிலுள்ள பகுதிகளில் சேவை கிடைக்குமா என்பதை உறுதிப்படுத்த ${phone} என்ற எண்ணில் அழைக்கவும்.`
+      : `${brand} serves **Coimbatore city and nearby areas**, covering these 14 listed corridors:\n${COIMBATORE_AREAS.map((a) => `- ${a.name} (${a.zone})`).join("\n")}\n\nIf your pickup or venue is elsewhere nearby, please call ${phone} or use /contact#enquiry-form to confirm availability.`;
   }
 
   // 11. Contact details, Email, Hours, Address, How to Book
@@ -321,27 +323,27 @@ export function generateGroundedFallbackReply(params: {
       : "Exact street address is not published (service operates across Coimbatore, Tamil Nadu)";
 
     return tamil
-      ? `Drive ON தொடர்பு விவரங்கள் (/contact):\n- தொலைபேசி / WhatsApp: ${phone} (${siteConfig.contact.phoneInternationalDisplay})\n- மின்னஞ்சல்: ${siteConfig.contact.email ?? "இன்னும் உறுதிப்படுத்தப்படவில்லை (/contact#enquiry-form பயன்படுத்தவும்)"}\n- சேவை நேரம்: ${siteConfig.contact.operatingHours ?? "இன்னும் உறுதிப்படுத்தப்படவில்லை (அழைத்து உறுதி செய்யவும்)"}\n- பகுதி: கோயம்புத்தூர் நகரம் மற்றும் அருகிலுள்ள பகுதிகள்.`
-      : `Here is how to reach Drive ON (/contact):\n- **Phone & WhatsApp**: ${phone} (${siteConfig.contact.phoneInternationalDisplay})\n- **Online Booking / Enquiry**: /contact#enquiry-form\n- **Business Email**: ${emailLine}\n- **Operating Hours**: ${hoursLine}\n- **Service Base**: ${addressLine}\n\nFor the fastest response, tap ${phone} to call dispatch directly.`;
+      ? `${brand} தொடர்பு விவரங்கள் (/contact):\n- தொலைபேசி / WhatsApp: ${phone} (${siteConfig.contact.phoneInternationalDisplay})\n- மின்னஞ்சல்: ${siteConfig.contact.email ?? "இன்னும் உறுதிப்படுத்தப்படவில்லை (/contact#enquiry-form பயன்படுத்தவும்)"}\n- சேவை நேரம்: ${siteConfig.contact.operatingHours ?? "இன்னும் உறுதிப்படுத்தப்படவில்லை (அழைத்து உறுதி செய்யவும்)"}\n- பகுதி: கோயம்புத்தூர் நகரம் மற்றும் அருகிலுள்ள பகுதிகள்.`
+      : `Here is how to reach ${brand} (/contact):\n- **Phone & WhatsApp**: ${phone} (${siteConfig.contact.phoneInternationalDisplay})\n- **Online Booking / Enquiry**: /contact#enquiry-form\n- **Business Email**: ${emailLine}\n- **Operating Hours**: ${hoursLine}\n- **Service Base**: ${addressLine}\n\nFor the fastest response, tap ${phone} to call dispatch directly.`;
   }
 
   // 12. All Services / General Business / Values / Who We Serve
   if (
-    /service|offer|provide|what\s+(is|does)\s+drive\s*on|about|who\s+can\s+use|values|stand\s+for|different|explore|சேவை/i.test(
+    /service|offer|provide|what\s+(is|does)\s+(hapyryd|hapy\s*ryd|drive\s*on)|about|who\s+can\s+use|values|stand\s+for|different|explore|சேவை/i.test(
       lower
     )
   ) {
     if (/value|stand\s+for/i.test(lower)) {
-      return `What Drive ON stands for (/about):\n${CORE_VALUES.map(
+      return `What ${brand} stands for (/about):\n${CORE_VALUES.map(
         (v) => `- **${v.title}**: ${v.detail}`
       ).join("\n")}\n\nCall ${phone} or explore /why-choose-us for our 6-step safety workflow.`;
     }
 
     return tamil
-      ? `**Drive ON — Your Car. Our Driver.**\nகோயம்புத்தூரில் தனிநபர்கள், குடும்பங்கள், ஹோட்டல்கள், உணவகங்கள் மற்றும் நிகழ்ச்சி ஏற்பாட்டாளர்களுக்கு தொழில்முறை டிரைவர் மற்றும் Valet Parking சேவைகளை வழங்குகிறோம்.\n\nஎங்கள் 5 முக்கிய சேவைகள் (/services):\n${SERVICES.map(
+      ? `**${brand} — ${tagline}**\nகோயம்புத்தூரில் தனிநபர்கள், குடும்பங்கள், ஹோட்டல்கள், உணவகங்கள் மற்றும் நிகழ்ச்சி ஏற்பாட்டாளர்களுக்கு தொழில்முறை டிரைவர் மற்றும் Valet Parking சேவைகளை வழங்குகிறோம்.\n\nஎங்கள் 5 முக்கிய சேவைகள் (/services):\n${SERVICES.map(
           (s) => `- **${s.title}**: ${s.tagline}`
         ).join("\n")}\n\nஉங்கள் தேவையை உறுதிப்படுத்த ${phone} என்ற எண்ணில் அழைக்கவும் அல்லது /contact#enquiry-form பார்க்கவும்.`
-      : `**Drive ON (Your Car. Our Driver.)** is a Coimbatore-based driver and valet parking service serving individuals, families, hotels, restaurants, and event organisers.\n\n**Our 5 Services** (/services):\n${SERVICES.map(
+      : `**${brand} (${tagline})** is a Coimbatore-based driver and valet parking service serving individuals, families, hotels, restaurants, and event organisers.\n\n**Our 5 Services** (/services):\n${SERVICES.map(
           (s) => `- **${s.title}**: ${s.tagline}`
         ).join("\n")}\n\nWhat would you like to know next — a specific service, Coimbatore locations, safety steps, careers, or contact info? You can also reach dispatch at ${phone}.`;
   }
@@ -355,6 +357,6 @@ export function generateGroundedFallbackReply(params: {
 
   // 14. Out-of-scope polite redirect
   return tamil
-    ? `நான் Drive ON உதவியாளர் — கோயம்புத்தூரில் உள்ள எங்கள் 5 டிரைவர் மற்றும் Valet சேவைகள், பகுதிகள், பாதுகாப்பு விதிகள், வேலைவாய்ப்பு மற்றும் தொடர்பு விவரங்களுக்கு மட்டுமே உதவ முடியும்.\n\nமேலும் உதவிக்கு ${phone} எண்ணில் அழைக்கவும் அல்லது /services பக்கத்தைப் பார்க்கவும்.`
-    : `I'm the Drive ON Assistant, dedicated to helping with Drive ON's driver and valet parking services in Coimbatore.\n\nI can answer questions about our 5 services (/services), 14 Coimbatore locations, 6-step safety workflow (/why-choose-us), careers (/careers), or contact options (/contact#enquiry-form / ${phone}). How can I assist with your Drive ON enquiry?`;
+    ? `நான் ${brand} உதவியாளர் — கோயம்புத்தூரில் உள்ள எங்கள் 5 டிரைவர் மற்றும் Valet சேவைகள், பகுதிகள், பாதுகாப்பு விதிகள், வேலைவாய்ப்பு மற்றும் தொடர்பு விவரங்களுக்கு மட்டுமே உதவ முடியும்.\n\nமேலும் உதவிக்கு ${phone} எண்ணில் அழைக்கவும் அல்லது /services பக்கத்தைப் பார்க்கவும்.`
+    : `I'm the ${brand} Assistant, dedicated to helping with ${brand}'s driver and valet parking services in Coimbatore.\n\nI can answer questions about our 5 services (/services), 14 Coimbatore locations, 6-step safety workflow (/why-choose-us), careers (/careers), or contact options (/contact#enquiry-form / ${phone}). How can I assist with your ${brand} enquiry?`;
 }

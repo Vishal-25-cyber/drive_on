@@ -25,7 +25,7 @@ const STEP_VISUALS: Record<number, StepVisualMeta> = {
   1: {
     image: "/images/driveon-hero-chauffeur.jpg",
     imageAlt:
-      "Uniformed Drive ON chauffeur waiting beside an open client sedan ready for scheduled pickup in Coimbatore",
+      "Uniformed HAPYRYD chauffeur waiting beside an open client sedan ready for scheduled pickup in Coimbatore",
     objectPosition: "object-center",
     stageTag: "Booking Confirmed",
     focusLabel: "Pickup, drop, schedule & clear charges agreed upfront.",
@@ -33,7 +33,7 @@ const STEP_VISUALS: Record<number, StepVisualMeta> = {
   2: {
     image: "/images/driveon-service-acting.jpg",
     imageAlt:
-      "Drive ON acting driver standing beside a client car with confirmed dispatch details",
+      "HAPYRYD acting driver standing beside a client car with confirmed dispatch details",
     objectPosition: "object-[center_24%]",
     stageTag: "Driver Shared Ahead",
     focusLabel: "Driver name and mobile number sent before arrival.",
@@ -41,7 +41,7 @@ const STEP_VISUALS: Record<number, StepVisualMeta> = {
   3: {
     image: "/images/driveon-careers-team.jpg",
     imageAlt:
-      "Drive ON uniformed acting drivers and valet supervisors standing beside sedans in Coimbatore",
+      "HAPYRYD uniformed acting drivers and valet supervisors standing beside sedans in Coimbatore",
     objectPosition: "object-[center_22%]",
     stageTag: "Licence & Readiness",
     focusLabel: "Valid LMV driving licence and fit-for-duty verification.",
@@ -49,7 +49,7 @@ const STEP_VISUALS: Record<number, StepVisualMeta> = {
   4: {
     image: "/images/driveon-safety-inspection.jpg",
     imageAlt:
-      "Drive ON chauffeur holding key fob while checking vehicle condition beside a client sedan",
+      "HAPYRYD chauffeur holding key fob while checking vehicle condition beside a client sedan",
     objectPosition: "object-center",
     stageTag: "Pre-Trip Walk-Around",
     focusLabel: "Exterior condition and fuel check together before ignition.",
@@ -57,7 +57,7 @@ const STEP_VISUALS: Record<number, StepVisualMeta> = {
   5: {
     image: "/images/driveon-about-cockpit.jpg",
     imageAlt:
-      "Drive ON acting driver steering smoothly along a tree-lined Coimbatore avenue",
+      "HAPYRYD acting driver steering smoothly along a tree-lined Coimbatore avenue",
     objectPosition: "object-[center_40%]",
     stageTag: "Disciplined Driving",
     focusLabel: "Traffic rules, seat belts, zero phone distraction, your route.",
@@ -65,7 +65,7 @@ const STEP_VISUALS: Record<number, StepVisualMeta> = {
   6: {
     image: "/images/driveon-service-night.jpg",
     imageAlt:
-      "Drive ON night driver guiding a personal vehicle safely to the client's doorstep at night",
+      "HAPYRYD night driver guiding a personal vehicle safely to the client's doorstep at night",
     objectPosition: "object-[center_32%]",
     stageTag: "Safe Doorstep Drop",
     focusLabel: "Keys returned, belongings checked, safe doorstep finish.",

@@ -38,7 +38,7 @@ export async function sendBusinessEmail(
   const receiverEmail = resolveCompanyReceiver(options.channel ?? "contact");
   const fromEmail =
     process.env.RESEND_FROM_EMAIL?.trim() ||
-    "Drive ON Website <onboarding@resend.dev>";
+    "HAPYRYD Website <onboarding@resend.dev>";
 
   if (!apiKey || !receiverEmail) {
     return {

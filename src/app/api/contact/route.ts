@@ -65,7 +65,7 @@ export async function POST(request: Request) {
   }
 
   const textLines = [
-    "New Drive ON Service Enquiry (Coimbatore)",
+    "New HAPYRYD Service Enquiry (Coimbatore)",
     "----------------------------------------",
     `Full Name: ${data.fullName}`,
     `Mobile: +91 ${data.phone}`,
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
 
   const html = `
     <div style="font-family: Arial, sans-serif; color: #171719; line-height: 1.6;">
-      <h2 style="color: #521526; margin-bottom: 12px;">New Drive ON Service Enquiry</h2>
+      <h2 style="color: #521526; margin-bottom: 12px;">New HAPYRYD Service Enquiry</h2>
       <table style="border-collapse: collapse; width: 100%; max-width: 560px;">
         <tr><td style="padding: 6px 0; font-weight: bold;">Name:</td><td>${escapeHtml(data.fullName)}</td></tr>
         <tr><td style="padding: 6px 0; font-weight: bold;">Mobile:</td><td>+91 ${escapeHtml(data.phone)}</td></tr>
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
 
   const result = await sendBusinessEmail({
     channel: "contact",
-    subject: `[Drive ON Enquiry] ${data.serviceType} - ${data.pickupArea} (${data.fullName})`,
+    subject: `[HAPYRYD Enquiry] ${data.serviceType} - ${data.pickupArea} (${data.fullName})`,
     replyTo: data.email,
     text: textLines.join("\n"),
     html,
@@ -127,6 +127,6 @@ export async function POST(request: Request) {
     ok: true,
     code: "SENT",
     message:
-      "Thank you. Your booking enquiry has been delivered to Drive ON. For urgent pickups, please also call 86672 99454.",
+      "Thank you. Your booking enquiry has been delivered to HAPYRYD. For urgent pickups, please also call 86672 99454.",
   });
 }

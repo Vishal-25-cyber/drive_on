@@ -15,15 +15,15 @@ import { Reveal } from "@/components/shared/MotionPrimitives";
 import { CallButton } from "@/components/shared/ActionButtons";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Why Choose Us | Safe Driver Service Coimbatore | Drive ON",
+  title: "Why Choose Us | Safe Driver Service Coimbatore | HAPYRYD",
   description:
-    "Safety Is Our Process at Drive ON Coimbatore. Review our 6-step acting driver workflow, safe night drop protocol, valet key control, and driver conduct rules.",
+    "Safety Is Our Process at HAPYRYD Coimbatore. Review our 6-step acting driver workflow, safe night drop protocol, valet key control, and driver conduct rules.",
   path: "/why-choose-us",
   keywords: [
     "safe driver service Coimbatore",
     "night driver",
     "drop home safely",
-    "Drive ON safety process",
+    "HAPYRYD safety process",
   ],
   image: "/images/driveon-safety-inspection.jpg",
 });
@@ -76,7 +76,7 @@ export default function WhyChooseUsPage() {
                   className="h-1.5 w-1.5 rotate-45 bg-burgundy"
                 />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark sm:text-xs">
-                  Why Choose Drive ON &bull; Coimbatore
+                  Why Choose HAPYRYD &bull; Coimbatore
                 </span>
               </div>
 
@@ -125,7 +125,7 @@ export default function WhyChooseUsPage() {
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-charcoal">
                     <Image
                       src="/images/driveon-safety-inspection.jpg"
-                      alt="Uniformed Drive ON acting driver performing a careful pre-trip vehicle condition check while holding keys beside a client sedan"
+                      alt="Uniformed HAPYRYD acting driver performing a careful pre-trip vehicle condition check while holding keys beside a client sedan"
                       fill
                       preload
                       sizes="(max-width: 1024px) 100vw, 680px"
@@ -187,7 +187,7 @@ export default function WhyChooseUsPage() {
                 <div className="relative aspect-[4/3] h-full w-full overflow-hidden bg-charcoal lg:aspect-auto lg:min-h-[340px]">
                   <Image
                     src="/images/driveon-service-valet.jpg"
-                    alt="Uniformed Drive ON valet attendant holding a numbered brass key tag beside a guest sedan"
+                    alt="Uniformed HAPYRYD valet attendant holding a numbered brass key tag beside a guest sedan"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-[center_26%]"

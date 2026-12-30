@@ -22,7 +22,7 @@ export function HomeSafetyPreview() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
-              Why Choose Drive ON
+              Why Choose HAPYRYD
             </p>
             <h2
               id="why-choose-heading"

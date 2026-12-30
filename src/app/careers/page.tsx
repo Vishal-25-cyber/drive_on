@@ -10,7 +10,7 @@ import { CallButton, EmailOrEnquiryButton } from "@/components/shared/ActionButt
 export const metadata: Metadata = buildPageMetadata({
   title: "Careers | Driver Jobs Coimbatore & Valet Attendant Jobs",
   description:
-    "Explore driver jobs in Coimbatore and valet attendant jobs in Coimbatore with Drive ON. Apply for Acting Driver, Valet Attendant, or Parking Supervisor roles.",
+    "Explore driver jobs in Coimbatore and valet attendant jobs in Coimbatore with HAPYRYD. Apply for Acting Driver, Valet Attendant, or Parking Supervisor roles.",
   path: "/careers",
   keywords: [
     "driver jobs Coimbatore",
@@ -69,7 +69,7 @@ export default function CareersPage() {
                   className="h-1.5 w-1.5 rotate-45 bg-burgundy"
                 />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark sm:text-xs">
-                  Drive ON Recruitment &bull; Coimbatore
+                  HAPYRYD Recruitment &bull; Coimbatore
                 </span>
               </div>
 
@@ -116,7 +116,7 @@ export default function CareersPage() {
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-charcoal">
                     <Image
                       src="/images/driveon-careers-team.jpg"
-                      alt="Drive ON uniformed acting drivers and valet supervisors standing beside sedans in Coimbatore"
+                      alt="HAPYRYD uniformed acting drivers and valet supervisors standing beside sedans in Coimbatore"
                       fill
                       preload
                       sizes="(max-width: 1024px) 100vw, 700px"

@@ -9,15 +9,15 @@ import { CoimbatoreCoverageMap } from "@/components/shared/CoimbatoreCoverageMap
 import { CallButton } from "@/components/shared/ActionButtons";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Reach Us | Acting Driver Coimbatore Contact Number | Drive ON",
+  title: "Reach Us | Acting Driver Coimbatore Contact Number | HAPYRYD",
   description:
-    "Call or email Drive ON to book an acting driver, night safe drive or valet parking in Coimbatore. Contact number: 86672 99454.",
+    "Call or email HAPYRYD to book an acting driver, night safe drive or valet parking in Coimbatore. Contact number: 86672 99454.",
   path: "/contact",
   keywords: [
     "acting driver Coimbatore contact number",
     "call acting driver",
     "valet parking Coimbatore contact",
-    "Drive ON phone number",
+    "HAPYRYD phone number",
   ],
   image: "/images/driveon-hero-chauffeur.jpg",
 });
@@ -100,7 +100,7 @@ export default function ContactPage() {
               </h1>
 
               <p className="mt-6 max-w-lg border-l-2 border-gold/70 pl-5 text-base leading-[1.75] text-charcoal/80 sm:text-[17px]">
-                Call or email Drive ON to book an acting driver, night safe
+                Call or email HAPYRYD to book an acting driver, night safe
                 drive or valet parking in Coimbatore.
               </p>
 
@@ -130,7 +130,7 @@ export default function ContactPage() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
                   <Image
                     src="/images/driveon-hero-chauffeur.jpg"
-                    alt="Uniformed Drive ON chauffeur ready beside a luxury sedan in Coimbatore"
+                    alt="Uniformed HAPYRYD chauffeur ready beside a luxury sedan in Coimbatore"
                     fill
                     preload
                     sizes="(max-width: 1024px) 100vw, 680px"

@@ -84,7 +84,7 @@ export function CoimbatoreCoverageMap({
             <MapPin className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
               {isConfirmedOfficeActive
-                ? "Drive ON Office Pin"
+                ? "HAPYRYD Office Pin"
                 : selectedArea
                   ? `${selectedArea.name}, Coimbatore`
                   : "Coimbatore City Map"}
@@ -126,7 +126,7 @@ export function CoimbatoreCoverageMap({
             src={embedSrc}
             title={
               isConfirmedOfficeActive
-                ? "Drive ON Confirmed Office Location on Google Maps"
+                ? "HAPYRYD Confirmed Office Location on Google Maps"
                 : selectedArea
                   ? `${selectedArea.name}, Coimbatore on Google Maps`
                   : "Coimbatore City Map on Google Maps"

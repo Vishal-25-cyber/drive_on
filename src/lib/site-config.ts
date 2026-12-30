@@ -1,5 +1,5 @@
 /**
- * Centralized Business & Environment Configuration for Drive ON.
+ * Centralized Business & Environment Configuration for HAPYRYD.
  *
  * Confirmed details are sourced directly from `website_driveon - Google Docs.pdf`.
  * Unconfirmed items are intentionally typed as `string | null` (never fabricated)
@@ -11,13 +11,13 @@ const rawEmail = process.env.NEXT_PUBLIC_BUSINESS_EMAIL?.trim() || "";
 const rawHours = process.env.NEXT_PUBLIC_OPERATING_HOURS?.trim() || "";
 const rawAddress = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS?.trim() || "";
 const rawMapsEmbed = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL?.trim() || "";
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://driveon-coimbatore.vercel.app";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://hapyryd.vercel.app";
 const rawWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "918667299454";
 
 export const siteConfig = {
   brand: {
-    name: "Drive ON",
-    tagline: "Your Car. Our Driver.",
+    name: "HAPYRYD",
+    tagline: "Happy Rides. Trusted Drivers.",
     city: "Coimbatore",
     state: "Tamil Nadu",
     country: "India",

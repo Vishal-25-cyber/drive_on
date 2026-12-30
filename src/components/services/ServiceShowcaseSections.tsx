@@ -42,7 +42,7 @@ function ZigzagActions({
     <div className="mt-6 flex flex-wrap items-center gap-3">
       {siteConfig.contact.emailHref ? (
         <a
-          href={`${siteConfig.contact.emailHref}?subject=${encodeURIComponent(`Drive ON Enquiry: ${service.title}`)}`}
+          href={`${siteConfig.contact.emailHref}?subject=${encodeURIComponent(`HAPYRYD Enquiry: ${service.title}`)}`}
           className={cn(
             "inline-flex items-center gap-2 rounded-sm px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors",
             isDark
@@ -83,7 +83,7 @@ function ZigzagActions({
 
       <a
         href={buildWhatsAppUrl(
-          `Hello Drive ON, I would like to book ${service.title} in Coimbatore.`
+          `Hello HAPYRYD, I would like to book ${service.title} in Coimbatore.`
         )}
         target="_blank"
         rel="noopener noreferrer"
@@ -163,7 +163,7 @@ export function ServiceShowcaseSections() {
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-12">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            {/* Left Minimal Narrative — Strictly What Drive ON Offers */}
+            {/* Left Minimal Narrative — Strictly What HAPYRYD Offers */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -231,7 +231,7 @@ export function ServiceShowcaseSections() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
                     <Image
                       src="/images/driveon-service-valet.jpg"
-                      alt="Uniformed Drive ON valet attendant receiving a guest car under warm hospitality lights in Coimbatore"
+                      alt="Uniformed HAPYRYD valet attendant receiving a guest car under warm hospitality lights in Coimbatore"
                       fill
                       preload
                       sizes="(max-width: 1024px) 100vw, 680px"

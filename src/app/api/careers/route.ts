@@ -65,8 +65,8 @@ export async function POST(request: Request) {
   }
 
   const textLines = [
-    "New Drive ON Career Application (Coimbatore)",
-    "--------------------------------------------",
+    "New HAPYRYD Career Application (Coimbatore)",
+    "-------------------------------------------",
     `Candidate Name: ${data.fullName}`,
     `Mobile Number: +91 ${data.mobileNumber}`,
     `Area: ${data.area}`,
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
 
   const html = `
     <div style="font-family: Arial, sans-serif; color: #171719; line-height: 1.6;">
-      <h2 style="color: #521526; margin-bottom: 12px;">New Drive ON Job Application</h2>
+      <h2 style="color: #521526; margin-bottom: 12px;">New HAPYRYD Job Application</h2>
       <table style="border-collapse: collapse; width: 100%; max-width: 560px;">
         <tr><td style="padding: 6px 0; font-weight: bold;">Candidate Name:</td><td>${escapeHtml(data.fullName)}</td></tr>
         <tr><td style="padding: 6px 0; font-weight: bold;">Mobile Number:</td><td>+91 ${escapeHtml(data.mobileNumber)}</td></tr>
@@ -91,7 +91,7 @@ export async function POST(request: Request) {
 
   const result = await sendBusinessEmail({
     channel: "careers",
-    subject: `[Drive ON Careers] ${data.position} - ${data.fullName} (${data.area})`,
+    subject: `[HAPYRYD Careers] ${data.position} - ${data.fullName} (${data.area})`,
     text: textLines.join("\n"),
     html,
   });

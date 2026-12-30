@@ -85,7 +85,7 @@ export function validateContactEnquiry(
   }
 
   if (!serviceType || !ALLOWED_SERVICE_TITLES.has(serviceType)) {
-    errors.serviceType = "Please choose one of Drive ON's services.";
+    errors.serviceType = "Please choose one of HAPYRYD's services.";
   }
 
   const areaError = validateAreaField(pickupArea, "pickup area or venue");
@@ -148,7 +148,7 @@ export function validateCareerApplication(
   if (areaError) errors.area = areaError;
 
   if (!position || !ALLOWED_CAREER_TITLES.has(position)) {
-    errors.position = "Please select an available Drive ON role.";
+    errors.position = "Please select an available HAPYRYD role.";
   }
 
   if (drivingExperience.length < 2 || !/[a-zA-Z0-9]/.test(drivingExperience)) {

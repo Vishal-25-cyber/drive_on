@@ -19,7 +19,7 @@ export function Navbar() {
         <div className="flex h-full w-full items-center justify-between gap-6 px-4 sm:px-8 lg:px-12">
           <Link
             href="/"
-            aria-label="Drive ON Home"
+            aria-label="HAPYRYD Home"
             className="shrink-0 focus-visible:outline-gold"
           >
             <BrandMark tone="light" showTagline />

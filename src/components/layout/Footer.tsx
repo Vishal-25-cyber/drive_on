@@ -32,7 +32,7 @@ export function Footer() {
           {/* Segment 1: Brand & Location */}
           <div className="flex flex-col justify-center space-y-3 lg:col-span-4 lg:pr-10">
             <Link href="/" className="inline-block w-fit">
-              <BrandMark tone="light" showTagline />
+              <BrandMark tone="light" size="lg" showTagline />
             </Link>
             <p className="flex items-center gap-2 text-xs text-ivory/75">
               <MapPin
@@ -90,7 +90,7 @@ export function Footer() {
               <div className="flex items-center gap-5 text-xs font-medium uppercase tracking-[0.14em]">
                 <a
                   href={buildWhatsAppUrl(
-                    "Hello Drive ON, I would like to book a driver or valet service in Coimbatore."
+                    "Hello HAPYRYD, I would like to book a driver or valet service in Coimbatore."
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -148,7 +148,7 @@ export function Footer() {
           </span>
           <p className="inline-flex items-center gap-2 tracking-[0.14em] uppercase text-gold/85">
             <KeyRound className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            <span>Your Car. Our Driver.</span>
+            <span>{siteConfig.brand.tagline}</span>
           </p>
         </div>
       </div>

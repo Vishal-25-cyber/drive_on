@@ -209,7 +209,7 @@ export function AboutAudienceWings() {
               <div className="relative aspect-[16/9] overflow-hidden bg-charcoal">
                 <Image
                   src="/images/driveon-service-acting.jpg"
-                  alt="Drive ON acting driver ready beside a client car on a sunny Coimbatore road"
+                  alt="HAPYRYD acting driver ready beside a client car on a sunny Coimbatore road"
                   fill
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-cover"
@@ -262,7 +262,7 @@ export function AboutAudienceWings() {
               <div className="relative aspect-[16/9] overflow-hidden border border-gold/30 bg-charcoal-soft">
                 <Image
                   src="/images/driveon-service-valet.jpg"
-                  alt="Drive ON valet attendant holding a numbered key tag outside a boutique hotel entrance in Coimbatore"
+                  alt="HAPYRYD valet attendant holding a numbered key tag outside a boutique hotel entrance in Coimbatore"
                   fill
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-cover"
