@@ -9,20 +9,20 @@ import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 const AREA_COORDS: Record<string, { lat: number; lng: number }> = {
-  Saravanampatti: { lat: 11.09, lng: 76.9978 },
-  Kalapatti: { lat: 11.0717, lng: 77.0406 },
-  Ganapathy: { lat: 11.0422, lng: 76.9816 },
+  Saravanampatti: { lat: 11.0783, lng: 77.0038 },
+  Kalapatti: { lat: 11.0788, lng: 77.037 },
+  Ganapathy: { lat: 11.0383, lng: 76.9781 },
   "Saibaba Colony": { lat: 11.0243, lng: 76.9448 },
-  Vadavalli: { lat: 11.0247, lng: 76.898 },
+  Vadavalli: { lat: 11.0253, lng: 76.9051 },
   "RS Puram": { lat: 11.008, lng: 76.9502 },
   Gandhipuram: { lat: 11.0183, lng: 76.9678 },
-  Town: { lat: 10.9911, lng: 76.96 },
-  "Race Course": { lat: 11.0011, lng: 76.9776 },
+  Town: { lat: 10.9939, lng: 76.9633 },
+  "Race Course": { lat: 11.0011, lng: 76.978 },
   "Avinashi Road": { lat: 11.013, lng: 76.9867 },
-  Peelamedu: { lat: 11.0266, lng: 77.0212 },
-  Ramanathapuram: { lat: 10.9899, lng: 76.9855 },
-  Singanallur: { lat: 11.0042, lng: 77.0243 },
-  Neelambur: { lat: 11.0703, lng: 77.0852 },
+  Peelamedu: { lat: 11.0278, lng: 76.9986 },
+  Ramanathapuram: { lat: 10.9948, lng: 76.9921 },
+  Singanallur: { lat: 11.0029, lng: 77.0235 },
+  Neelambur: { lat: 11.0644, lng: 77.0861 },
 };
 
 interface CoimbatoreCoverageMapProps {
