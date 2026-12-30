@@ -55,7 +55,7 @@ function formatMessageTime(isoDate: string): string {
 }
 
 const INLINE_TOKEN_REGEX =
-  /(\*\*[^*]+\*\*|\+91[\s-]?86672[\s-]?99454|86672[\s-]?99454|\/(?:about|services|why-choose-us|careers#apply-form|careers|contact#enquiry-form|contact))/g;
+  /(\*\*[^*]+\*\*|\+91[\s-]?86672[\s-]?99454|86672[\s-]?99454|\/(?:about|services(?:#[a-z-]+)?|why-choose-us(?:#[a-z-]+)?|careers(?:#[a-z-]+)?|contact(?:#[a-z-]+)?))/g;
 
 function renderInlineFormattedText(
   text: string,
@@ -86,16 +86,15 @@ function renderInlineFormattedText(
     }
 
     if (part.startsWith("/")) {
-      const cleanLabel =
-        part === "/contact#enquiry-form" || part === "/contact"
-          ? "Reach Us form"
-          : part === "/careers#apply-form" || part === "/careers"
+      const cleanLabel = part.startsWith("/contact")
+        ? "Reach Us form"
+        : part.startsWith("/careers")
           ? "Careers page"
-          : part === "/why-choose-us"
-          ? "Why Choose Us"
-          : part === "/services"
-          ? "Services"
-          : "About Us";
+          : part.startsWith("/why-choose-us")
+            ? "Why Choose Us"
+            : part.startsWith("/services")
+              ? "Services"
+              : "About Us";
 
       return (
         <Link

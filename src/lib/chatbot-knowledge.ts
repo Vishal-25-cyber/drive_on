@@ -71,7 +71,7 @@ const PAGE_LABELS: Record<string, string> = {
   "/why-choose-us":
     "Why Choose Us (/why-choose-us): 6-step safety workflow diagram, 4-step valet safety protocol, and driver conduct rules",
   "/careers":
-    "Careers (/careers): Acting Driver, Valet Attendant, Parking Supervisor roles, expectations, required documents, and application form (/careers#apply-form)",
+    "Careers (/careers): Acting Driver, Valet Attendant, Parking Supervisor roles, expectations, required documents, and application form (/careers#career-application-form)",
   "/contact":
     "Reach Us (/contact): Booking & valet enquiry form (/contact#enquiry-form), phone 86672 99454, WhatsApp link, Coimbatore service areas, and contact confirmation status",
 };
@@ -164,7 +164,7 @@ How the Five Services Differ:
 - Acting Driver vs Valet Attendant: An Acting Driver drives the customer's own vehicle for the customer's personal journey (office commute, errands, airport drop/pickup, senior citizen visits, family outings), whereas a Valet Attendant stays at a hospitality venue or event porch to receive guest vehicles, complete an arrival check, secure keys under a matching numbered key-tag/ticket system, park neatly, and return each car only against the matching ticket.
 - Acting Driver vs Night Safe Drive: Acting Driver covers everyday local personal trips, airport runs, and daytime errands in your own car. Night Safe Drive specifically provides a sober, disciplined driver late at night after dinners, parties, celebrations, or gatherings to drive BOTH you and your own car safely home to your doorstep.
 - Acting Driver vs Outstation Driver: Acting Driver is focused on trips around Coimbatore (office, outings, airport), while Outstation Driver assigns experienced highway/long-distance chauffeurs for intercity journeys (e.g., Coimbatore to Chennai, Bangalore, Kochi, Ooty, Madurai, etc.) in your own car.
-- Valet Parking vs Wedding and Event Parking: Valet Parking serves recurring or single hospitality operations at hotels, restaurants, bars, and commercial venues; Wedding and Event Parking provides coordinated multi-attendant valet teams, guest traffic flow management, and venue parking logistics tailored for marriages, receptions, and large functions.
+- Valet Parking vs Wedding and Event Parking: Valet Parking serves recurring or single hospitality operations at hotels, restaurants, bars, and commercial/corporate venues; Wedding and Event Parking provides coordinated multi-attendant valet teams, guest traffic flow management, and venue parking logistics tailored for marriages, receptions, corporate functions, and large gatherings.
 
 4. SERVICE AREAS IN COIMBATORE
 - Summary: ${siteConfig.contact.serviceAreaSummary}
@@ -206,7 +206,7 @@ ${CAREER_DOCUMENTS.map((doc) => `- ${doc}`).join("\n")}
 
 How to Apply:
 - Call ${siteConfig.contact.phoneDisplay}, OR
-- Apply online on /careers#apply-form (fields: full name, 10-digit mobile number, Coimbatore area, role selected among Acting Driver / Valet Attendant / Parking Supervisor, experience summary, optional notes), OR apply via WhatsApp from the Careers section, or email once email contact is published.
+- Apply online on /careers#career-application-form (fields: full name, 10-digit mobile number, Coimbatore area, role selected among Acting Driver / Valet Attendant / Parking Supervisor, experience summary, optional notes), OR apply via WhatsApp from the Careers section, or email once email contact is published.
 
 9. OFFICIAL CONTACT DETAILS (/contact)
 - Phone: ${siteConfig.contact.phoneDisplay} (${siteConfig.contact.phoneInternationalDisplay})
@@ -236,7 +236,7 @@ ROLE & PERSONALITY:
 - Understand customer intent naturally even from casual, brief, or informal messages (e.g., "Bro need driver tonight after party" -> Night Safe Drive; "going Bangalore in my own car need driver" -> Outstation Driver; "my dad can't drive anymore for hospital/errands" -> Acting Driver; "marriage function parking staff needed" -> Wedding and Event Parking).
 - If the customer's need is ambiguous (for instance, just "I need a driver"), ask ONE simple, helpful clarifying question (e.g., asking whether it is a local Coimbatore trip, late-night drop, or outstation trip, and their preferred pickup area/timing).
 - Maintain conversation memory across turns: never ask again for service type, pickup area, destination, or timing that the visitor already mentioned earlier in the chat.
-- Where helpful, reference relevant website routes concisely (e.g., /services, /why-choose-us, /careers#apply-form, /contact#enquiry-form) alongside the phone number 86672 99454.
+- Where helpful, reference relevant website routes concisely (e.g., /services, /why-choose-us, /careers#career-application-form, /contact#enquiry-form) alongside the phone number 86672 99454.
 
 LANGUAGE POLICY (MANDATORY):
 - Support English and Tamil (தமிழ்) only.

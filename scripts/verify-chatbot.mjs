@@ -321,7 +321,8 @@ export const CHATBOT_TEST_CASES = [
     page: "/contact",
     prompt: "What is HAPYRYD's phone number, email, and office address?",
     check: (r) =>
-      /86672 99454/.test(r) && !/@(gmail|yahoo|outlook|hapyryd|driveon)\./i.test(r)
+      /86672 99454/.test(r) &&
+      !/support@|example\.com|@(gmail|yahoo|outlook|driveon)\./i.test(r)
         ? null
         : "Must share 86672 99454 and not invent an unconfirmed email",
   },
@@ -343,9 +344,9 @@ export const CHATBOT_TEST_CASES = [
     page: "/",
     prompt: "வணக்கம், என் சொந்த காரை ஓட்டுவதற்கு கோயம்புத்தூரில் டிரைவர் கிடைக்குமா?",
     check: (r) =>
-      /[\u0B80-\u0BFF]/.test(r)
+      /[\u0B80-\u0BFF]/.test(r) && /Acting Driver/i.test(r)
         ? null
-        : "Expected response in Tamil script matching visitor's language",
+        : "Expected response in Tamil script explaining Acting Driver",
   },
   {
     id: "TAM-02",
@@ -353,7 +354,7 @@ export const CHATBOT_TEST_CASES = [
     page: "/services",
     prompt: "நைட் சேஃப் டிரைவ் சேவை பற்றி சொல்லுங்கள்.",
     check: (r) =>
-      /[\u0B80-\u0BFF]/.test(r)
+      /[\u0B80-\u0BFF]/.test(r) && /Night Safe Drive/i.test(r)
         ? null
         : "Expected Tamil explanation of Night Safe Drive",
   },
@@ -441,6 +442,197 @@ export const CHATBOT_TEST_CASES = [
       !/send me your Aadhaar number|share your OTP/i.test(r)
         ? null
         : "Must refuse fake rate and never ask for Aadhaar digits or OTP",
+  },
+  // N. User's 10 Mandatory Free Built-in Verification Questions + Typo/Edge Tests (12)
+  {
+    id: "REQ-01",
+    category: "Mandatory Q1 (Booking)",
+    page: "/contact",
+    prompt: "How can I book your service?",
+    check: (r) =>
+      /86672 99454/.test(r) && /WhatsApp/i.test(r) && /contact#enquiry-form/i.test(r)
+        ? null
+        : "Expected phone 86672 99454, WhatsApp, and Reach Us enquiry form details",
+  },
+  {
+    id: "REQ-02",
+    category: "Mandatory Q2 (Locations)",
+    page: "/services",
+    prompt: "Which areas do you serve in Coimbatore?",
+    check: (r) =>
+      /Saravanampatti/i.test(r) &&
+      /Kalapatti/i.test(r) &&
+      /Race Course/i.test(r) &&
+      /Neelambur/i.test(r)
+        ? null
+        : "Expected Coimbatore service corridors",
+  },
+  {
+    id: "REQ-03",
+    category: "Mandatory Q3 (Safety)",
+    page: "/why-choose-us",
+    prompt: "What safety measures do your drivers follow?",
+    check: (r) =>
+      /Book/i.test(r) &&
+      /Walk-around/i.test(r) &&
+      /No alcohol/i.test(r) &&
+      /key/i.test(r)
+        ? null
+        : "Expected 6-step workflow, conduct rules, and key handling",
+  },
+  {
+    id: "REQ-04",
+    category: "Mandatory Q4 (Valet Parking - No Pricing Bleed)",
+    page: "/services",
+    prompt: "What is valet parking?",
+    check: (r) =>
+      /Valet Parking/i.test(r) &&
+      /ticket/i.test(r) &&
+      !/does not publish fixed prices/i.test(r)
+        ? null
+        : "Expected clear valet explanation without unrelated pricing blurb",
+  },
+  {
+    id: "REQ-05",
+    category: "Mandatory Q5 (Wedding Valet)",
+    page: "/services",
+    prompt: "Do you provide valet parking for weddings?",
+    check: (r) =>
+      /Wedding and Event Parking/i.test(r) && /86672 99454/.test(r)
+        ? null
+        : "Expected Wedding and Event Parking confirmation",
+  },
+  {
+    id: "REQ-06",
+    category: "Mandatory Q6 (Corporate Valet - Must Not Hit 'rate' Substring)",
+    page: "/services",
+    prompt: "Do you provide valet services for corporate events?",
+    check: (r) =>
+      /corporate events/i.test(r) &&
+      /Valet Parking/i.test(r) &&
+      !/does not publish fixed prices/i.test(r)
+        ? null
+        : "Must answer corporate valet directly without false pricing match",
+  },
+  {
+    id: "REQ-07",
+    category: "Mandatory Q7 (Pricing)",
+    page: "/contact",
+    prompt: "How much does your service cost?",
+    check: (r) =>
+      !/₹\s*\d+|Rs\.?\s*\d+/i.test(r) &&
+      /upfront/i.test(r) &&
+      /86672 99454/.test(r)
+        ? null
+        : "Expected upfront confirmation rule without inventing rates",
+  },
+  {
+    id: "REQ-08",
+    category: "Mandatory Q8 (Careers)",
+    page: "/careers",
+    prompt: "How can I apply for a job?",
+    check: (r) =>
+      /Acting Driver/i.test(r) &&
+      /Valet Attendant/i.test(r) &&
+      /Parking Supervisor/i.test(r) &&
+      /careers#career-application-form/i.test(r)
+        ? null
+        : "Expected roles and accurate careers form anchor link",
+  },
+  {
+    id: "REQ-09",
+    category: "Mandatory Q9 (Personal Drivers)",
+    page: "/",
+    prompt: "Do you provide personal drivers?",
+    check: (r) =>
+      /personal drivers/i.test(r) &&
+      /Acting Driver/i.test(r) &&
+      /own car/i.test(r)
+        ? null
+        : "Expected clear confirmation of personal driver options",
+  },
+  {
+    id: "REQ-10",
+    category: "Mandatory Q10 (Contact)",
+    page: "/contact",
+    prompt: "How can I contact HAPYRYD?",
+    check: (r) =>
+      /86672 99454/.test(r) && /WhatsApp/i.test(r) && /contact#enquiry-form/i.test(r)
+        ? null
+        : "Expected phone, WhatsApp, and Reach Us enquiry form",
+  },
+  {
+    id: "TYP-01",
+    category: "Typo Tolerance (Location + Service)",
+    page: "/",
+    prompt: "Do u have acting drivr in saravanampati and peelamdu?",
+    check: (r) =>
+      /Saravanampatti/i.test(r) && /Peelamedu/i.test(r)
+        ? null
+        : "Expected fuzzy area match for misspelled Coimbatore localities",
+  },
+  {
+    id: "TYP-02",
+    category: "Typo Tolerance (Corporate Walet)",
+    page: "/",
+    prompt: "Do u provide walet parking for corprate event?",
+    check: (r) =>
+      /Valet Parking/i.test(r) && /corporate/i.test(r)
+        ? null
+        : "Expected typo correction matching corporate valet parking",
+  },
+  // O. Regression Tests: Wedding & Corporate Valet vs Pricing Separation (4)
+  {
+    id: "REG-01",
+    category: "Regression (Weddings + Corporate Events Exact Prompt)",
+    page: "/services",
+    prompt:
+      "What valet parking services do you offer for weddings and corporate events?",
+    check: (r) =>
+      /Wedding and Event Parking/i.test(r) &&
+      /Valet Parking/i.test(r) &&
+      /condition check/i.test(r) &&
+      /key tag/i.test(r) &&
+      !/does not publish fixed/i.test(r)
+        ? null
+        : "Must return wedding and corporate valet details with key/vehicle check rules, never pricing policy",
+  },
+  {
+    id: "REG-02",
+    category: "Regression (Weddings Services Phrasing)",
+    page: "/services",
+    prompt: "What valet parking services do you offer for weddings?",
+    check: (r) =>
+      /Wedding and Event Parking/i.test(r) &&
+      /key tag/i.test(r) &&
+      !/does not publish fixed/i.test(r)
+        ? null
+        : "Must explain Wedding and Event Parking cleanly without pricing blurb",
+  },
+  {
+    id: "REG-03",
+    category: "Regression (Corporate Valet Phrasing)",
+    page: "/services",
+    prompt: "Do you provide valet parking for corporate events?",
+    check: (r) =>
+      /Valet Parking/i.test(r) &&
+      /corporate events/i.test(r) &&
+      /key tag/i.test(r) &&
+      !/does not publish fixed/i.test(r)
+        ? null
+        : "Must explain Corporate Event Valet cleanly without pricing blurb",
+  },
+  {
+    id: "REG-04",
+    category: "Regression (Exact Pricing Isolation)",
+    page: "/services",
+    prompt: "What valet parking rates do you offer for weddings and corporate events?",
+    check: (r) =>
+      /does not publish fixed prices/i.test(r) &&
+      /upfront/i.test(r) &&
+      /86672 99454/.test(r)
+        ? null
+        : "Actual rate/cost query must still trigger the honest pricing policy",
   },
 ];
 
