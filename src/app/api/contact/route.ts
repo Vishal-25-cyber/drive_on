@@ -100,6 +100,20 @@ export async function POST(request: Request) {
   });
 
   if (!result.sent) {
+    console.error("[HAPYRYD][POST /api/contact] Booking email delivery failed", {
+      reason: result.reason,
+      httpStatus: result.diagnostic?.httpStatus ?? null,
+      errorName: result.diagnostic?.errorName ?? null,
+      errorCode: result.diagnostic?.errorCode ?? null,
+      errorMessage: result.diagnostic?.errorMessage ?? null,
+      sendingDomain: result.diagnostic?.sendingDomain ?? null,
+      hasApiKey: result.diagnostic?.hasApiKey ?? false,
+      hasReceiverConfig: result.diagnostic?.hasReceiverConfig ?? false,
+      hasSenderConfig: result.diagnostic?.hasSenderConfig ?? false,
+      usingDefaultSender: result.diagnostic?.usingDefaultSender ?? false,
+      hasReplyTo: result.diagnostic?.hasReplyTo ?? false,
+    });
+
     if (result.reason === "CONFIG_MISSING") {
       return NextResponse.json<ApiSubmissionResponse>(
         {
