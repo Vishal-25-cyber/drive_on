@@ -63,6 +63,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     siteName: "HAPYRYD",
   },
+  verification: {
+    google: "RaLv0UhwOUFa2WXU1pKUygFfr5LvxjCBo5xEo8Jw7BQ",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
