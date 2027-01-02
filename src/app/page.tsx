@@ -7,14 +7,17 @@ import { HomeAreaDirectory } from "@/components/home/HomeAreaDirectory";
 import { ServiceAreaMarquee } from "@/components/shared/ServiceAreaMarquee";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Acting Driver in Coimbatore | Valet Parking | HAPYRYD",
+  title: "Acting Driver & Valet Parking in Coimbatore | HAPYRYD",
   description:
-    "Book a professional acting driver for your own car in Coimbatore. Night safe drive, outstation trips, valet parking and wedding parking management. Call now.",
+    "Book acting drivers in Coimbatore for night safe drives and outstation trips, plus valet parking for weddings and corporate events. Call 86672 99454.",
   path: "/",
   keywords: [
     "acting driver in Coimbatore",
     "driver for my own car",
+    "night safe drive Coimbatore",
+    "outstation driver Coimbatore",
     "valet parking Coimbatore",
+    "wedding and corporate event valet parking Coimbatore",
     "HAPYRYD Coimbatore",
   ],
   image: "/images/driveon-hero-chauffeur.jpg",

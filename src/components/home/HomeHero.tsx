@@ -50,22 +50,22 @@ export function HomeHero() {
                 className="h-1.5 w-1.5 rotate-45 bg-burgundy"
               />
               <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-dark sm:text-xs">
-                Coimbatore &bull; Acting Driver &amp; Valet Service
+                Happy Rides. Trusted Drivers.
               </span>
             </div>
 
-            <h1 className="mt-6 font-display text-5xl font-semibold tracking-tight text-charcoal sm:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] xl:leading-[0.96]">
-              <span className="block">Happy Rides.</span>
+            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.04] tracking-tight text-charcoal sm:text-5xl lg:text-[3.5rem] xl:text-[4.15rem]">
+              <span className="block">Acting Driver &amp; Valet</span>{" "}
               <span className="mt-1 block italic text-gold-dark">
-                Trusted Drivers.
+                Parking in Coimbatore.
               </span>
             </h1>
 
             <p className="mt-6 max-w-lg text-base leading-[1.75] text-charcoal/80 sm:text-[17px]">
-              HAPYRYD gets you where you need to go in your own car, without
-              the stress of driving or parking. We serve individuals,
-              families, hotels, restaurants and event organisers in
-              Coimbatore.
+              HAPYRYD provides trained acting drivers for your own car—from
+              daily local commutes and night safe drives to outstation
+              trips—alongside uniformed valet parking for hotels, restaurants,
+              weddings, and corporate events in Coimbatore.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-6">
